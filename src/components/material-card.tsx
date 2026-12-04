@@ -31,7 +31,10 @@ export function MaterialCard({ material }: { material: Material }) {
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
       )}
-      <p className="mt-4 eyebrow text-gold">
+      <h3 className="mt-4 font-display text-2xl font-semibold leading-snug text-primary group-hover:underline underline-offset-4">
+        <PendienteTexto>{material.titulo}</PendienteTexto>
+      </h3>
+      <p className="mt-2 font-display text-xl font-bold text-foreground">
         {material.gratuito ? (
           "Gratuito"
         ) : typeof material.precio === "string" ? (
@@ -40,10 +43,7 @@ export function MaterialCard({ material }: { material: Material }) {
           formatearPrecio(material.precio)
         ) : null}
       </p>
-      <h3 className="mt-2 font-display text-2xl text-primary group-hover:underline underline-offset-4">
-        <PendienteTexto>{material.titulo}</PendienteTexto>
-      </h3>
-      <p className="mt-1 text-sm italic text-muted-foreground">
+      <p className="mt-2 text-base text-muted-foreground">
         <PendienteTexto>{material.subtitulo}</PendienteTexto>
       </p>
     </Link>

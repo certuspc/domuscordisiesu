@@ -72,7 +72,7 @@ export default function ObrasPage() {
               { nombre: TITLE, href: "/obras" },
             ]}
           />
-          <h1 className="mt-8 font-display text-4xl md:text-5xl font-medium leading-[1.15] text-primary">
+          <h1 className="mt-8 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
             {TITLE}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -90,7 +90,7 @@ export default function ObrasPage() {
                     priority={i === 0}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   />
-                  <h2 className="mt-5 font-display text-xl text-primary">
+                  <h2 className="mt-5 font-display text-xl font-semibold text-primary">
                     {obra.titulo}
                   </h2>
                   <p className="mt-1 text-sm text-foreground">

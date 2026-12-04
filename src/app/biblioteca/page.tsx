@@ -81,8 +81,8 @@ export default function BibliotecaPage() {
                 { nombre: "Biblioteca", href: PATH },
               ]}
             />
-            <p className="mt-8 eyebrow text-gold">Biblioteca</p>
-            <h1 className="mt-4 font-display text-4xl md:text-5xl font-medium leading-[1.15] text-primary">
+            <p className="mt-8 eyebrow text-gold-text">Biblioteca</p>
+            <h1 className="mt-4 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
               Biblioteca
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
@@ -102,8 +102,8 @@ export default function BibliotecaPage() {
       {/* Gratuito */}
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold">Gratuito</p>
-          <h2 className="mt-4 font-display font-medium text-primary text-4xl md:text-5xl">
+          <p className="eyebrow text-gold-text">Gratuito</p>
+          <h2 className="mt-4 font-display font-semibold text-primary text-4xl md:text-5xl">
             Biblioteca gratuita
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -138,8 +138,8 @@ export default function BibliotecaPage() {
       {/* De pago */}
       <section className="border-t border-border bg-parchment py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold">De pago</p>
-          <h2 className="mt-4 font-display font-medium text-primary text-4xl md:text-5xl">
+          <p className="eyebrow text-gold-text">De pago</p>
+          <h2 className="mt-4 font-display font-semibold text-primary text-4xl md:text-5xl">
             Colecciones digitales
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">

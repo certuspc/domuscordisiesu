@@ -81,12 +81,12 @@ export default function MaterialGratuitoPage() {
       <section className="mx-auto grid max-w-6xl items-center gap-16 px-6 py-20 md:grid-cols-2 md:gap-20 md:py-28 lg:py-32">
         <div className="text-center md:text-left">
           <p className="eyebrow text-primary">Domus Cordis Iesu</p>
-          <p className="mt-2 font-display text-lg italic text-muted-foreground">
+          <p className="mt-2 font-display text-lg text-muted-foreground">
             El Corazón de Jesús, nuestro hogar.
           </p>
           <div className="my-8 h-px w-16 bg-gold mx-auto md:mx-0" />
-          <p className="eyebrow text-gold">MATERIAL · PDF</p>
-          <h1 className="mt-5 font-display text-4xl font-medium leading-[1.15] text-primary md:text-5xl lg:text-[3.4rem]">
+          <p className="eyebrow text-gold-text">MATERIAL · PDF</p>
+          <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.15] text-primary md:text-5xl lg:text-[3.4rem]">
             Un día van a crecer. Todo lo que hoy sembramos en sus almas
             permanecerá.
           </h1>
@@ -116,11 +116,11 @@ export default function MaterialGratuitoPage() {
               className="h-28 w-auto shrink-0 border border-border sm:h-32"
             />
             <div>
-              <p className="eyebrow text-gold">El material</p>
+              <p className="eyebrow text-gold-text">El material</p>
               <p className="mt-2 font-display text-2xl leading-tight text-primary md:text-[1.75rem]">
                 {material.titulo}
               </p>
-              <p className="mt-2 text-sm italic text-muted-foreground">
+              <p className="mt-2 text-sm text-muted-foreground">
                 {material.subtitulo}
               </p>
             </div>
@@ -153,11 +153,11 @@ export default function MaterialGratuitoPage() {
       {/* PDF */}
       <section className="border-y border-border bg-parchment px-6 py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-gold">Material gratuito · Formato PDF</p>
-          <h2 className="mt-5 font-display text-4xl font-medium text-primary md:text-5xl">
+          <p className="eyebrow text-gold-text">Material gratuito · Formato PDF</p>
+          <h2 className="mt-5 font-display text-4xl font-semibold text-primary md:text-5xl">
             {material.titulo}
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg italic leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             {material.descripcion}
           </p>
           <div className="my-12">
@@ -169,7 +169,7 @@ export default function MaterialGratuitoPage() {
                 key={t}
                 className="flex items-baseline gap-6 border-b border-border py-5 last:border-b-0"
               >
-                <span className="font-display text-xl text-gold">
+                <span className="font-display text-xl text-gold-text">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="font-display text-2xl text-foreground">
@@ -184,7 +184,7 @@ export default function MaterialGratuitoPage() {
       {/* FORM */}
       <section id="recibir" className="px-6 py-24">
         <div className="mx-auto max-w-lg text-center">
-          <h2 className="font-display text-4xl font-medium text-primary md:text-5xl">
+          <h2 className="font-display text-4xl font-semibold text-primary md:text-5xl">
             Un regalo para tu familia.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
