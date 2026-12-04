@@ -6,6 +6,7 @@ export const NAV_PRINCIPAL = [
   { href: "/#tematicas", label: "Temáticas" },
   { href: "/formaciones", label: "Formaciones" },
   { href: "/biblioteca", label: "Biblioteca" },
+  { href: "/tienda", label: "Tienda" },
 ] as const;
 
 export function SiteHeader() {

@@ -48,6 +48,14 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
+                  href="/tienda"
+                  className="text-foreground hover:text-primary transition-colors"
+                >
+                  Tienda
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/material-gratuito"
                   className="text-foreground hover:text-primary transition-colors"
                 >
