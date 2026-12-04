@@ -179,9 +179,9 @@ export default async function MaterialPage(
           )}
 
           <div>
-            <p className="eyebrow text-gold">{tematica.nombre}</p>
+            <p className="eyebrow text-gold-text">{tematica.nombre}</p>
             {tematicasSecundarias.length > 0 && (
-              <p className="mt-2 text-sm italic text-muted-foreground">
+              <p className="mt-2 text-sm text-muted-foreground">
                 También en:{" "}
                 {tematicasSecundarias.map((t, i) => (
                   <span key={t.slug}>
@@ -196,10 +196,19 @@ export default async function MaterialPage(
                 ))}
               </p>
             )}
-            <h1 className="mt-4 font-display text-4xl md:text-5xl font-medium leading-[1.15] text-primary">
+            <h1 className="mt-4 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
               <PendienteTexto>{material.titulo}</PendienteTexto>
             </h1>
-            <p className="mt-4 font-display text-xl italic text-muted-foreground">
+            <p className="mt-4 font-display text-3xl md:text-4xl font-bold text-foreground">
+              {material.gratuito ? (
+                "Gratuito"
+              ) : typeof material.precio === "string" ? (
+                <PendienteTexto>{material.precio}</PendienteTexto>
+              ) : material.precio ? (
+                formatearPrecio(material.precio)
+              ) : null}
+            </p>
+            <p className="mt-4 text-xl text-muted-foreground">
               <PendienteTexto>{material.subtitulo}</PendienteTexto>
             </p>
             <p className="mt-6 text-lg leading-relaxed text-foreground">
@@ -208,15 +217,6 @@ export default async function MaterialPage(
             <p className="mt-6 eyebrow text-muted-foreground">
               Formato {material.formato}
               {material.paginas ? ` · ${material.paginas} páginas` : ""}
-            </p>
-            <p className="mt-6 font-display text-3xl text-primary">
-              {material.gratuito ? (
-                "Gratuito"
-              ) : typeof material.precio === "string" ? (
-                <PendienteTexto>{material.precio}</PendienteTexto>
-              ) : material.precio ? (
-                formatearPrecio(material.precio)
-              ) : null}
             </p>
 
             <div className="mt-8">
@@ -268,7 +268,7 @@ export default async function MaterialPage(
               )}
 
               {!material.gratuito && (
-                <p className="mt-3 text-sm italic text-muted-foreground">
+                <p className="mt-3 text-sm text-muted-foreground">
                   Después del pago te enviamos el material por correo
                   electrónico.
                 </p>
@@ -278,7 +278,7 @@ export default async function MaterialPage(
         </div>
 
         <section className="mt-20 border-t border-border pt-16">
-          <h2 className="font-display font-medium text-primary text-3xl md:text-4xl">
+          <h2 className="font-display font-semibold text-primary text-3xl md:text-4xl">
             Qué contiene
           </h2>
           <ol className="mt-8 max-w-2xl">
@@ -287,7 +287,7 @@ export default async function MaterialPage(
                 key={`${i}-${item}`}
                 className="flex items-baseline gap-6 border-b border-border py-5 last:border-b-0"
               >
-                <span className="font-display text-xl text-gold">
+                <span className="font-display text-xl text-gold-text">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="font-display text-2xl text-foreground">
@@ -299,7 +299,7 @@ export default async function MaterialPage(
         </section>
 
         <section className="mt-16 border-t border-border pt-12">
-          <h2 className="font-display font-medium text-primary text-3xl md:text-4xl">
+          <h2 className="font-display font-semibold text-primary text-3xl md:text-4xl">
             Para quién es
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">

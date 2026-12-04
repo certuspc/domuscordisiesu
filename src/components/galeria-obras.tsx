@@ -10,10 +10,10 @@ export function GaleriaObras() {
       aria-labelledby="galeria-titulo"
     >
       <div className="text-center">
-        <p className="eyebrow text-gold">Galería</p>
+        <p className="eyebrow text-gold-text">Galería</p>
         <h2
           id="galeria-titulo"
-          className="mt-4 font-display font-medium text-primary text-3xl md:text-4xl"
+          className="mt-4 font-display font-semibold text-primary text-3xl md:text-4xl"
         >
           Obras de arte
         </h2>
@@ -36,7 +36,7 @@ export function GaleriaObras() {
                 sizes={`${ancho}px`}
                 className="h-64 w-auto border border-gold/40"
               />
-              <figcaption className="mt-2 text-center text-xs italic text-muted-foreground">
+              <figcaption className="mt-2 text-center text-sm text-muted-foreground">
                 {obra.titulo}, {obra.autor}
               </figcaption>
             </figure>

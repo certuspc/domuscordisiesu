@@ -83,10 +83,10 @@ export default function FormacionesPage() {
                 { nombre: "Formaciones", href: "/formaciones" },
               ]}
             />
-            <p className="mt-8 eyebrow text-gold">
+            <p className="mt-8 eyebrow text-gold-text">
               Formaciones 1 a 1 · Remotas
             </p>
-            <h1 className="mt-4 font-display text-4xl md:text-5xl font-medium leading-[1.15] text-primary">
+            <h1 className="mt-4 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
               <PendienteTexto>{FORMACIONES_INTRO.titulo}</PendienteTexto>
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
@@ -115,8 +115,8 @@ export default function FormacionesPage() {
               delay={0.08 * i}
             >
             <article className="h-full border border-border bg-parchment p-8">
-              <p className="eyebrow text-gold">{f.modalidad}</p>
-              <h2 className="mt-3 font-display text-3xl text-primary">
+              <p className="eyebrow text-gold-text">{f.modalidad}</p>
+              <h2 className="mt-3 font-display text-3xl font-semibold text-primary">
                 <PendienteTexto>{f.titulo}</PendienteTexto>
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
@@ -137,7 +137,7 @@ export default function FormacionesPage() {
       {/* CTA */}
       <section className="py-20 md:py-28 text-center">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold">Consultas</p>
+          <p className="eyebrow text-gold-text">Consultas</p>
           {waHref ? (
             <Button
               asChild

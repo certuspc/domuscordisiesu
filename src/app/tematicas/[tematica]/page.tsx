@@ -127,8 +127,8 @@ export default async function TematicaPage(
                 { nombre: tematica.nombre, href: path },
               ]}
             />
-            <p className="mt-8 eyebrow text-gold">Temática</p>
-            <h1 className="mt-4 font-display text-4xl md:text-5xl font-medium leading-[1.15] text-primary">
+            <p className="mt-8 eyebrow text-gold-text">Temática</p>
+            <h1 className="mt-4 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
               {tematica.nombre}
             </h1>
             <p className="mt-6 text-xl italic text-foreground">
@@ -149,12 +149,12 @@ export default async function TematicaPage(
       {/* Materiales */}
       <section className="border-y border-border bg-parchment py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold">Materiales descargables</p>
-          <h2 className="mt-4 font-display font-medium text-primary text-4xl md:text-5xl">
+          <p className="eyebrow text-gold-text">Materiales descargables</p>
+          <h2 className="mt-4 font-display font-semibold text-primary text-4xl md:text-5xl">
             Materiales de {tematica.nombre}
           </h2>
           {materiales.length === 0 ? (
-            <p className="mt-8 italic text-muted-foreground">Próximamente.</p>
+            <p className="mt-8 text-muted-foreground">Próximamente.</p>
           ) : (
             <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {materiales.map((material, i) => (
@@ -178,8 +178,8 @@ export default async function TematicaPage(
       {/* Formaciones */}
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6 text-center">
-          <p className="eyebrow text-gold">Formaciones 1 a 1</p>
-          <h2 className="mx-auto mt-4 max-w-2xl font-display font-medium text-primary text-4xl md:text-5xl">
+          <p className="eyebrow text-gold-text">Formaciones 1 a 1</p>
+          <h2 className="mx-auto mt-4 max-w-2xl font-display font-semibold text-primary text-4xl md:text-5xl">
             {FORMACIONES.find((f) => f.tematica === tematica.slug)?.titulo ??
               "Formación y acompañamiento personal"}
           </h2>
@@ -199,11 +199,11 @@ export default async function TematicaPage(
       {tematica.faq.length > 0 && (
         <section className="border-t border-border bg-parchment py-20 md:py-28">
           <div className="mx-auto max-w-3xl px-6">
-            <p className="eyebrow text-gold">Preguntas frecuentes</p>
+            <p className="eyebrow text-gold-text">Preguntas frecuentes</p>
             <div className="mt-8 space-y-8">
               {tematica.faq.map((item) => (
                 <div key={item.pregunta}>
-                  <h3 className="font-display text-2xl text-primary">
+                  <h3 className="font-display text-2xl font-semibold text-primary">
                     {item.pregunta}
                   </h3>
                   <p className="mt-2 text-lg leading-relaxed text-muted-foreground">
