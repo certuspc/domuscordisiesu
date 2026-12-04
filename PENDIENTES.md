@@ -3,7 +3,7 @@
 > Generado por `npm run gen:pendientes` (scripts/gen-pendientes.mjs). No editar a mano.
 > Para resolver un pendiente, reemplazá el texto `[PENDIENTE: …]` en el archivo indicado.
 
-Total: 26
+Total: 28
 
 ## global
 
@@ -49,6 +49,11 @@ Total: 26
 - [ ] para quién es — `src/data/materiales.ts:98`
 - [ ] precio de ejemplo (UYU 1.590): confirmar — `src/data/materiales.ts:100`
 - [ ] link de pago de Mercado Pago — `src/data/materiales.ts:103`
+
+## /tematicas/tradicion-y-cultura-catolica/kit-3d-pesebre-familiar
+
+- [ ] precio de ejemplo (UYU 1.590): confirmar — `src/data/materiales.ts:157`
+- [ ] link de pago de Mercado Pago — `src/data/materiales.ts:160`
 
 ## /tematicas/tradicion-y-cultura-catolica/navidad-con-jesus
 
