@@ -22,13 +22,13 @@ Total: 61
 
 ## /
 
-- [ ] título principal de la home — `src/app/page.tsx:79`
-- [ ] bajada del hero — `src/app/page.tsx:84`
-- [ ] título de la sección de temáticas — `src/app/page.tsx:109`
+- [ ] título principal de la home — `src/app/page.tsx:82`
+- [ ] bajada del hero — `src/app/page.tsx:87`
+- [ ] título de la sección de temáticas — `src/app/page.tsx:112`
 
 ## /formaciones
 
-- [ ] número de WhatsApp para el botón de consulta — `src/app/formaciones/page.tsx:138`
+- [ ] número de WhatsApp para el botón de consulta — `src/app/formaciones/page.tsx:146`
 - [ ] título principal de formaciones — `src/data/formaciones.ts:10`
 - [ ] bajada de formaciones — `src/data/formaciones.ts:11`
 - [ ] título de la formación — `src/data/formaciones.ts:17`

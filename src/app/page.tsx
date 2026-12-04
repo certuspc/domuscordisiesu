@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { GaleriaObras } from "@/components/galeria-obras";
+import BlurText from "@/components/BlurText";
 import { ObraFigura } from "@/components/obra-figura";
 import { Ornamento } from "@/components/ornamento";
 import { PendienteTexto } from "@/components/pendiente-texto";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TematicaCard } from "@/components/tematica-card";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { Button } from "@/components/ui/button";
 import { FORMACIONES_INTRO } from "@/data/formaciones";
 import { MATERIALES, getMaterialesDeTematica } from "@/data/materiales";
@@ -114,19 +117,30 @@ export default function HomePage() {
             </div>
           </div>
           <div className="grid gap-12 md:grid-cols-2">
-            {TEMATICAS.map((tematica) => (
-              <TematicaCard
+            {TEMATICAS.map((tematica, i) => (
+              <BlurFade
                 key={tematica.slug}
-                tematica={tematica}
-                cantidad={getMaterialesDeTematica(tematica.slug).length}
-              />
+                inView
+                direction="up"
+                offset={12}
+                duration={0.6}
+                blur="4px"
+                delay={0.08 * i}
+              >
+                <TematicaCard
+                  tematica={tematica}
+                  cantidad={getMaterialesDeTematica(tematica.slug).length}
+                />
+              </BlurFade>
             ))}
           </div>
         </div>
       </section>
 
+      <GaleriaObras />
+
       {/* Material gratuito */}
-      <section className="border-y border-border bg-parchment py-20 md:py-28">
+      <section className="border-b border-border py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-[1fr_1.4fr] gap-12 items-center">
           {materialGratuito.portada && (
             <figure className="marco-obra">
@@ -140,23 +154,25 @@ export default function HomePage() {
               />
             </figure>
           )}
-          <div>
-            <p className="eyebrow text-gold">Material gratuito · Formato PDF</p>
-            <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
-              La formación de nuestras familias
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              {materialGratuito.descripcion}
-            </p>
-            <Button
-              asChild
-              className="eyebrow mt-8 h-auto rounded-none px-10 py-5"
-            >
-              <Link href="/material-gratuito#recibir">
-                Recibir el material
-              </Link>
-            </Button>
-          </div>
+          <BlurFade inView direction="up" offset={12} duration={0.6} blur="4px">
+            <div>
+              <p className="eyebrow text-gold">Material gratuito · Formato PDF</p>
+              <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
+                La formación de nuestras familias
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                {materialGratuito.descripcion}
+              </p>
+              <Button
+                asChild
+                className="eyebrow mt-8 h-auto rounded-none px-10 py-5"
+              >
+                <Link href="/material-gratuito#recibir">
+                  Recibir el material
+                </Link>
+              </Button>
+            </div>
+          </BlurFade>
         </div>
       </section>
 
@@ -167,34 +183,36 @@ export default function HomePage() {
             id="san-jose-carpintero"
             sizes="(min-width: 768px) 50vw, 100vw"
           />
-          <div>
-            <p className="eyebrow text-gold">Formaciones 1 a 1 · Remotas</p>
-            <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
-              <PendienteTexto>{FORMACIONES_INTRO.titulo}</PendienteTexto>
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              <PendienteTexto>{FORMACIONES_INTRO.bajada}</PendienteTexto>
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button
-                asChild
-                className="eyebrow h-auto rounded-none px-10 py-5"
-              >
-                <Link href="/formaciones">Ver las formaciones</Link>
-              </Button>
-              {waHref && (
+          <BlurFade inView direction="up" offset={12} duration={0.6} blur="4px">
+            <div>
+              <p className="eyebrow text-gold">Formaciones 1 a 1 · Remotas</p>
+              <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
+                <PendienteTexto>{FORMACIONES_INTRO.titulo}</PendienteTexto>
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                <PendienteTexto>{FORMACIONES_INTRO.bajada}</PendienteTexto>
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
                 <Button
                   asChild
-                  variant="outline"
                   className="eyebrow h-auto rounded-none px-10 py-5"
                 >
-                  <a href={waHref} target="_blank" rel="noopener noreferrer">
-                    Consultar por WhatsApp
-                  </a>
+                  <Link href="/formaciones">Ver las formaciones</Link>
                 </Button>
-              )}
+                {waHref && (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="eyebrow h-auto rounded-none px-10 py-5"
+                  >
+                    <a href={waHref} target="_blank" rel="noopener noreferrer">
+                      Consultar por WhatsApp
+                    </a>
+                  </Button>
+                )}
+              </div>
             </div>
-          </div>
+          </BlurFade>
         </div>
       </section>
 
@@ -210,10 +228,15 @@ export default function HomePage() {
             aria-hidden="true"
             className="mx-auto w-28 h-auto mix-blend-multiply"
           />
-          <p className="mx-auto mt-8 max-w-2xl font-display text-3xl md:text-4xl italic leading-snug text-foreground">
-            Que en cada hogar se cultive lo bueno, se contemple lo bello, se
-            busque la verdad y se viva conforme a la voluntad de Dios.
-          </p>
+          <BlurText
+            text="Que en cada hogar se cultive lo bueno, se contemple lo bello, se busque la verdad y se viva conforme a la voluntad de Dios."
+            animateBy="words"
+            direction="top"
+            delay={60}
+            distance={12}
+            blur={6}
+            className="mx-auto mt-8 max-w-2xl justify-center font-display text-3xl md:text-4xl italic leading-snug text-foreground"
+          />
           <div className="my-10">
             <Ornamento />
           </div>

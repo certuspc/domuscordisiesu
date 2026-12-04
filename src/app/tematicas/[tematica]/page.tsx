@@ -6,6 +6,7 @@ import { MaterialCard } from "@/components/material-card";
 import { ObraFigura } from "@/components/obra-figura";
 import { PendienteTexto } from "@/components/pendiente-texto";
 import { JsonLd } from "@/components/seo/json-ld";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { Button } from "@/components/ui/button";
 import { getMaterialesDeTematica } from "@/data/materiales";
 import { getObra } from "@/data/obras";
@@ -155,12 +156,18 @@ export default async function TematicaPage(
             <p className="mt-8 italic text-muted-foreground">Próximamente.</p>
           ) : (
             <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-              {materiales.map((material) => (
-                <MaterialCard
+              {materiales.map((material, i) => (
+                <BlurFade
                   key={`${material.tematica}-${material.slug}`}
-                  material={material}
-                  tematica={tematica}
-                />
+                  inView
+                  direction="up"
+                  offset={12}
+                  duration={0.6}
+                  blur="4px"
+                  delay={0.08 * i}
+                >
+                  <MaterialCard material={material} tematica={tematica} />
+                </BlurFade>
               ))}
             </div>
           )}

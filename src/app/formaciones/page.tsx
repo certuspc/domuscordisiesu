@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ObraFigura } from "@/components/obra-figura";
 import { PendienteTexto } from "@/components/pendiente-texto";
 import { JsonLd } from "@/components/seo/json-ld";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { Button } from "@/components/ui/button";
 import { FORMACIONES, FORMACIONES_INTRO } from "@/data/formaciones";
 import { ORGANIZATION_ID, WEBSITE_ID } from "@/data/organizacion";
@@ -101,11 +102,17 @@ export default function FormacionesPage() {
       {/* Lista de formaciones */}
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6 grid gap-8 md:grid-cols-2">
-          {FORMACIONES.map((f) => (
-            <article
+          {FORMACIONES.map((f, i) => (
+            <BlurFade
               key={f.slug}
-              className="border border-border bg-parchment p-8"
+              inView
+              direction="up"
+              offset={12}
+              duration={0.6}
+              blur="4px"
+              delay={0.08 * i}
             >
+            <article className="h-full border border-border bg-parchment p-8">
               <p className="eyebrow text-gold">{f.modalidad}</p>
               <h2 className="mt-3 font-display text-3xl text-primary">
                 <PendienteTexto>{f.titulo}</PendienteTexto>
@@ -114,6 +121,7 @@ export default function FormacionesPage() {
                 <PendienteTexto>{f.descripcion}</PendienteTexto>
               </p>
             </article>
+            </BlurFade>
           ))}
         </div>
       </section>

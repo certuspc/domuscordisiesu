@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import BlurText from "@/components/BlurText";
 import { ObraFigura } from "@/components/obra-figura";
 import { LeadForm } from "@/components/lead-form";
 import { Ornamento } from "@/components/ornamento";
@@ -205,10 +206,15 @@ export default function MaterialGratuitoPage() {
           sizes="112px"
           className="mx-auto h-auto w-28 mix-blend-multiply"
         />
-        <p className="mx-auto mt-8 max-w-2xl font-display text-3xl italic leading-snug text-foreground md:text-4xl">
-          Que en cada hogar se cultive lo bueno, se contemple lo bello, se
-          busque la verdad y se viva conforme a la voluntad de Dios.
-        </p>
+        <BlurText
+          text="Que en cada hogar se cultive lo bueno, se contemple lo bello, se busque la verdad y se viva conforme a la voluntad de Dios."
+          animateBy="words"
+          direction="top"
+          delay={60}
+          distance={12}
+          blur={6}
+          className="mx-auto mt-8 max-w-2xl justify-center font-display text-3xl md:text-4xl italic leading-snug text-foreground"
+        />
         <div className="my-10">
           <Ornamento />
         </div>
