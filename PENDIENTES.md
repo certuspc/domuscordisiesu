@@ -3,7 +3,7 @@
 > Generado por `npm run gen:pendientes` (scripts/gen-pendientes.mjs). No editar a mano.
 > Para resolver un pendiente, reemplazá el texto `[PENDIENTE: …]` en el archivo indicado.
 
-Total: 56
+Total: 61
 
 ## global
 
@@ -15,6 +15,10 @@ Total: 56
 
 - [ ] dominio definitivo para NEXT_PUBLIC_SITE_URL — `.env.example:2`
 - [ ] número de WhatsApp para NEXT_PUBLIC_WHATSAPP_NUMBER — `.env.example:6`
+- [ ] RESEND_API_KEY de la cuenta de Resend — `.env.example:10`
+- [ ] remitente con dominio propio verificado, ej. Domus Cordis Iesu <hola@dominio> — `.env.example:12`
+- [ ] SENDER_API_TOKEN de la cuenta de Sender — `.env.example:16`
+- [ ] SENDER_GROUP_ID del grupo de nurturing — `.env.example:18`
 
 ## /
 
@@ -29,6 +33,10 @@ Total: 56
 - [ ] bajada de formaciones — `src/data/formaciones.ts:11`
 - [ ] título de la formación — `src/data/formaciones.ts:17`
 - [ ] descripción de la formación — `src/data/formaciones.ts:18`
+
+## /material-gratuito
+
+- [ ] cambiar la nota del formulario cuando el envío por correo esté activo (dominio verificado en Resend) — `src/components/lead-form.tsx:142`
 
 ## /privacidad
 
