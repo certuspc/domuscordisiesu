@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "npm run gen:pendientes && next dev -p 3101",
+    "prebuild": "npm run gen:pendientes",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "next start -p 3101",
+    "lint": "eslint",
+    "gen:pendientes": "node scripts/gen-pendientes.mjs",
+    "check:pendientes": "node scripts/gen-pendientes.mjs --check"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
