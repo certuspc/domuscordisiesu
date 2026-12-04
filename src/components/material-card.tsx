@@ -2,21 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ObraFigura } from "@/components/obra-figura";
 import { PendienteTexto } from "@/components/pendiente-texto";
-import { formatearPrecio, type Material } from "@/data/materiales";
-import type { Tematica } from "@/data/tematicas";
+import { formatearPrecio, urlMaterial, type Material } from "@/data/materiales";
+import { getTematica } from "@/data/tematicas";
 
-export function MaterialCard({
-  material,
-  tematica,
-}: {
-  material: Material;
-  tematica: Tematica;
-}) {
+export function MaterialCard({ material }: { material: Material }) {
+  const tematicaPrincipal = getTematica(material.tematica)!;
+
   return (
-    <Link
-      href={`/tematicas/${tematica.slug}/${material.slug}`}
-      className="group block"
-    >
+    <Link href={urlMaterial(material)} className="group block">
       {material.portada ? (
         <figure className="marco-obra">
           <div className="overflow-hidden">
@@ -32,7 +25,7 @@ export function MaterialCard({
         </figure>
       ) : (
         <ObraFigura
-          id={tematica.obraId}
+          id={material.obraId ?? tematicaPrincipal.obraId}
           aspecto="1/1"
           mostrarCredito={false}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

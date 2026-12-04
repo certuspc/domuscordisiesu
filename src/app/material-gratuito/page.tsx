@@ -16,7 +16,7 @@ import {
 } from "@/lib/schema-builder";
 import { absoluteUrl, openGraphMetadata } from "@/lib/site";
 
-const TITLE = "La formación de nuestras familias";
+const TITLE = "El Corazón de Jesús, nuestro hogar";
 const DESC =
   "Material gratuito en PDF sobre la vida familiar, la infancia y la educación de los hijos, a la luz de la tradición católica.";
 const PATH = "/material-gratuito";

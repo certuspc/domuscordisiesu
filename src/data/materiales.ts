@@ -3,6 +3,7 @@ export type Precio = { monto: number; moneda: "UYU" | "USD" };
 export type Material = {
   slug: string;
   tematica: string;
+  tematicasSecundarias: string[];
   titulo: string;
   subtitulo: string;
   descripcion: string;
@@ -15,18 +16,20 @@ export type Material = {
   linkPago: string | null;
   archivo: string | null;
   portada: { src: string; ancho: number; alto: number; alt: string } | null;
+  obraId: string | null;
 };
 
 export const MATERIALES: Material[] = [
   {
-    slug: "la-formacion-de-nuestras-familias",
+    slug: "el-corazon-de-jesus-nuestro-hogar",
     tematica: "formacion-de-la-familia",
-    titulo: "La formación de nuestras familias",
-    subtitulo: "Cuadernillo en formato PDF.",
+    tematicasSecundarias: [],
+    titulo: "El Corazón de Jesús, nuestro hogar",
+    subtitulo: "Lecturas para la vida familiar.",
     descripcion:
       "Una invitación a profundizar en la misión de los padres, la educación cristiana y la formación de las almas.",
     formato: "PDF",
-    paginas: 11,
+    paginas: 26,
     indice: [
       "La vida y su verdadero sentido",
       "El orden de nuestros amores: el lugar de la familia",
@@ -47,102 +50,84 @@ export const MATERIALES: Material[] = [
       alto: 1317,
       alt: "Portada del cuadernillo, con el Sagrado Corazón de Jesús",
     },
+    obraId: null,
   },
   {
-    slug: "material-pendiente",
+    slug: "coleccion-formacion-de-la-familia",
     tematica: "formacion-de-la-familia",
-    titulo:
-      "[PENDIENTE: /tematicas/formacion-de-la-familia/material-pendiente · título del material]",
-    subtitulo:
-      "[PENDIENTE: /tematicas/formacion-de-la-familia/material-pendiente · subtítulo del material]",
+    tematicasSecundarias: [],
+    titulo: "Colección Formación de la familia",
+    subtitulo: "Colección de fascículos.",
     descripcion:
-      "[PENDIENTE: /tematicas/formacion-de-la-familia/material-pendiente · descripción del material]",
+      "[PENDIENTE: /tematicas/formacion-de-la-familia/coleccion-formacion-de-la-familia · descripción de la colección]",
     formato: "PDF",
     paginas: null,
     indice: [
-      "[PENDIENTE: /tematicas/formacion-de-la-familia/material-pendiente · índice de contenidos]",
+      "La vida y su verdadero sentido",
+      "El orden de nuestros amores: el lugar de la familia",
+      "La infancia: un tiempo que no vuelve",
+      "La formación de la infancia: ¿qué estamos construyendo?",
+      "Los cuatro temperamentos: conocer la naturaleza de nuestros hijos",
+      "Conocer para educar: formar el alma y el carácter",
     ],
     paraQuien:
-      "[PENDIENTE: /tematicas/formacion-de-la-familia/material-pendiente · para quién es el material]",
+      "[PENDIENTE: /tematicas/formacion-de-la-familia/coleccion-formacion-de-la-familia · para quién es]",
     gratuito: false,
-    precio:
-      "[PENDIENTE: /tematicas/formacion-de-la-familia/material-pendiente · precio y moneda]",
+    // [PENDIENTE: /tematicas/formacion-de-la-familia/coleccion-formacion-de-la-familia · precio de ejemplo (UYU 8.900): confirmar]
+    precio: { monto: 8900, moneda: "UYU" },
     linkPago:
-      "[PENDIENTE: /tematicas/formacion-de-la-familia/material-pendiente · link de pago de Mercado Pago]",
+      "[PENDIENTE: /tematicas/formacion-de-la-familia/coleccion-formacion-de-la-familia · link de pago de Mercado Pago]",
     archivo: null,
     portada: null,
+    obraId: null,
   },
   {
-    slug: "material-pendiente",
-    tematica: "educacion-clasica",
-    titulo:
-      "[PENDIENTE: /tematicas/educacion-clasica/material-pendiente · título del material]",
-    subtitulo:
-      "[PENDIENTE: /tematicas/educacion-clasica/material-pendiente · subtítulo del material]",
+    slug: "los-cuatro-temperamentos",
+    tematica: "formacion-de-la-familia",
+    tematicasSecundarias: [],
+    titulo: "Los cuatro temperamentos",
+    subtitulo: "Conocer la naturaleza de nuestros hijos.",
     descripcion:
-      "[PENDIENTE: /tematicas/educacion-clasica/material-pendiente · descripción del material]",
+      "Estudiaremos sus características, sus disposiciones naturales, sus fortalezas y sus inclinaciones. Aprenderemos a reconocerlas en nuestros hijos y a comprender cómo educar cada temperamento mediante la adquisición de las virtudes, para que sus inclinaciones sean ordenadas y sus buenas disposiciones den fruto.",
     formato: "PDF",
     paginas: null,
     indice: [
-      "[PENDIENTE: /tematicas/educacion-clasica/material-pendiente · índice de contenidos]",
+      "[PENDIENTE: /tematicas/formacion-de-la-familia/los-cuatro-temperamentos · índice de contenidos]",
     ],
     paraQuien:
-      "[PENDIENTE: /tematicas/educacion-clasica/material-pendiente · para quién es el material]",
+      "[PENDIENTE: /tematicas/formacion-de-la-familia/los-cuatro-temperamentos · para quién es]",
     gratuito: false,
-    precio:
-      "[PENDIENTE: /tematicas/educacion-clasica/material-pendiente · precio y moneda]",
+    // [PENDIENTE: /tematicas/formacion-de-la-familia/los-cuatro-temperamentos · precio de ejemplo (UYU 1.590): confirmar]
+    precio: { monto: 1590, moneda: "UYU" },
     linkPago:
-      "[PENDIENTE: /tematicas/educacion-clasica/material-pendiente · link de pago de Mercado Pago]",
+      "[PENDIENTE: /tematicas/formacion-de-la-familia/los-cuatro-temperamentos · link de pago de Mercado Pago]",
     archivo: null,
     portada: null,
+    obraId: "san-jose-carpintero",
   },
   {
-    slug: "material-pendiente",
-    tematica: "alfabetizacion",
-    titulo:
-      "[PENDIENTE: /tematicas/alfabetizacion/material-pendiente · título del material]",
-    subtitulo:
-      "[PENDIENTE: /tematicas/alfabetizacion/material-pendiente · subtítulo del material]",
-    descripcion:
-      "[PENDIENTE: /tematicas/alfabetizacion/material-pendiente · descripción del material]",
-    formato: "PDF",
-    paginas: null,
-    indice: [
-      "[PENDIENTE: /tematicas/alfabetizacion/material-pendiente · índice de contenidos]",
-    ],
-    paraQuien:
-      "[PENDIENTE: /tematicas/alfabetizacion/material-pendiente · para quién es el material]",
-    gratuito: false,
-    precio:
-      "[PENDIENTE: /tematicas/alfabetizacion/material-pendiente · precio y moneda]",
-    linkPago:
-      "[PENDIENTE: /tematicas/alfabetizacion/material-pendiente · link de pago de Mercado Pago]",
-    archivo: null,
-    portada: null,
-  },
-  {
-    slug: "material-pendiente",
+    slug: "navidad-con-jesus",
     tematica: "tradicion-y-cultura-catolica",
-    titulo:
-      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/material-pendiente · título del material]",
-    subtitulo:
-      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/material-pendiente · subtítulo del material]",
+    tematicasSecundarias: ["educacion-clasica"],
+    titulo: "Navidad con Jesús",
+    subtitulo: "Colección de Adviento y Navidad.",
     descripcion:
-      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/material-pendiente · descripción del material]",
+      "Colección de Adviento y Navidad para vivir este tiempo litúrgico en familia, con lecturas, oraciones, actividades, cantos tradicionales, historias y materiales para imprimir y decorar el hogar.",
     formato: "PDF",
     paginas: null,
     indice: [
-      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/material-pendiente · índice de contenidos]",
+      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/navidad-con-jesus · índice de contenidos]",
     ],
     paraQuien:
-      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/material-pendiente · para quién es el material]",
+      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/navidad-con-jesus · para quién es]",
     gratuito: false,
-    precio:
-      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/material-pendiente · precio y moneda]",
+    // [PENDIENTE: /tematicas/tradicion-y-cultura-catolica/navidad-con-jesus · precio de ejemplo (UYU 4.900): confirmar]
+    precio: { monto: 4900, moneda: "UYU" },
     linkPago:
-      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/material-pendiente · link de pago de Mercado Pago]",
+      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/navidad-con-jesus · link de pago de Mercado Pago]",
     archivo: null,
     portada: null,
+    obraId: "anunciacion-fra-angelico",
   },
 ];
 
@@ -156,7 +141,14 @@ export function getMaterial(
 }
 
 export function getMaterialesDeTematica(tematica: string): Material[] {
-  return MATERIALES.filter((item) => item.tematica === tematica);
+  return MATERIALES.filter(
+    (item) =>
+      item.tematica === tematica || item.tematicasSecundarias.includes(tematica)
+  );
+}
+
+export function urlMaterial(m: Material): string {
+  return `/tematicas/${m.tematica}/${m.slug}`;
 }
 
 export function formatearPrecio(p: Precio): string {

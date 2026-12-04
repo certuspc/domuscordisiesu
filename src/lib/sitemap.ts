@@ -36,6 +36,11 @@ export function getEntradas(categoria: SitemapCategoria): SitemapEntrada[] {
           priority: 0.8,
         },
         {
+          url: absoluteUrl("/biblioteca"),
+          changeFrequency: "weekly",
+          priority: 0.8,
+        },
+        {
           url: absoluteUrl("/material-gratuito"),
           changeFrequency: "weekly",
           priority: 0.9,

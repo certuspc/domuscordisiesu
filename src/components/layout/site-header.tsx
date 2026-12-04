@@ -30,10 +30,10 @@ export function SiteHeader() {
             Formaciones
           </Link>
           <Link
-            href="/material-gratuito"
+            href="/biblioteca"
             className="eyebrow text-foreground hover:text-primary transition-colors"
           >
-            Material gratuito
+            Biblioteca
           </Link>
         </nav>
       </div>

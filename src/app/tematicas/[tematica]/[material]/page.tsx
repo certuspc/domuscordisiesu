@@ -23,6 +23,7 @@ import {
   createWebPage,
 } from "@/lib/schema-builder";
 import { absoluteUrl, metaDescription, openGraphMetadata } from "@/lib/site";
+import { whatsappHref } from "@/lib/whatsapp";
 
 export const dynamicParams = false;
 
@@ -44,7 +45,7 @@ export async function generateMetadata(
     notFound();
   }
 
-  const obra = getObra(tematica.obraId);
+  const obra = getObra(material.obraId ?? tematica.obraId);
   const path = `/tematicas/${tematica.slug}/${material.slug}`;
   const url = absoluteUrl(path);
   const description = metaDescription(material.descripcion);
@@ -74,9 +75,13 @@ export default async function MaterialPage(
     notFound();
   }
 
-  const obra = getObra(tematica.obraId);
+  const obra = getObra(material.obraId ?? tematica.obraId);
   const path = `/tematicas/${tematica.slug}/${material.slug}`;
   const url = absoluteUrl(path);
+  const waHref = whatsappHref(`Hola, quiero comprar «${material.titulo}».`);
+  const tematicasSecundarias = material.tematicasSecundarias
+    .map((slug) => getTematica(slug))
+    .filter((t) => t !== undefined);
   const imagenUrl = absoluteUrl(
     material.portada ? material.portada.src : obra.src
   );
@@ -167,7 +172,7 @@ export default async function MaterialPage(
             </figure>
           ) : (
             <ObraFigura
-              id={tematica.obraId}
+              id={material.obraId ?? tematica.obraId}
               priority
               sizes="(min-width: 768px) 50vw, 100vw"
             />
@@ -175,6 +180,22 @@ export default async function MaterialPage(
 
           <div>
             <p className="eyebrow text-gold">{tematica.nombre}</p>
+            {tematicasSecundarias.length > 0 && (
+              <p className="mt-2 text-sm italic text-muted-foreground">
+                También en:{" "}
+                {tematicasSecundarias.map((t, i) => (
+                  <span key={t.slug}>
+                    {i > 0 && ", "}
+                    <Link
+                      href={`/tematicas/${t.slug}`}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {t.nombre}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
             <h1 className="mt-4 font-display text-4xl md:text-5xl font-medium leading-[1.15] text-primary">
               <PendienteTexto>{material.titulo}</PendienteTexto>
             </h1>
@@ -221,6 +242,15 @@ export default async function MaterialPage(
                     Comprar con Mercado Pago
                   </a>
                 </Button>
+              ) : waHref ? (
+                <Button
+                  asChild
+                  className="eyebrow h-auto rounded-none px-10 py-5"
+                >
+                  <a href={waHref} target="_blank" rel="noopener noreferrer">
+                    Comprar por WhatsApp
+                  </a>
+                </Button>
               ) : (
                 <div>
                   <Button
@@ -239,11 +269,8 @@ export default async function MaterialPage(
 
               {!material.gratuito && (
                 <p className="mt-3 text-sm italic text-muted-foreground">
-                  <PendienteTexto>
-                    {
-                      "[PENDIENTE: global · texto de cómo se entrega el material después del pago]"
-                    }
-                  </PendienteTexto>
+                  Después del pago te enviamos el material por correo
+                  electrónico.
                 </p>
               )}
             </div>

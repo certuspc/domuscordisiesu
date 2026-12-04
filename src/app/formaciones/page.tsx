@@ -5,8 +5,10 @@ import { PendienteTexto } from "@/components/pendiente-texto";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { FORMACIONES, FORMACIONES_INTRO } from "@/data/formaciones";
 import { ORGANIZATION_ID, WEBSITE_ID } from "@/data/organizacion";
+import { getTematica } from "@/data/tematicas";
 import {
   createBreadcrumb,
   createService,
@@ -120,6 +122,12 @@ export default function FormacionesPage() {
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
                 <PendienteTexto>{f.descripcion}</PendienteTexto>
               </p>
+              <Link
+                href={`/tematicas/${f.tematica}`}
+                className="mt-6 inline-block eyebrow text-primary hover:underline underline-offset-4"
+              >
+                Ver la temática: {getTematica(f.tematica)?.nombre}
+              </Link>
             </article>
             </BlurFade>
           ))}

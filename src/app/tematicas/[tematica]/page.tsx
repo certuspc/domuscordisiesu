@@ -8,7 +8,8 @@ import { PendienteTexto } from "@/components/pendiente-texto";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { Button } from "@/components/ui/button";
-import { getMaterialesDeTematica } from "@/data/materiales";
+import { FORMACIONES } from "@/data/formaciones";
+import { getMaterialesDeTematica, urlMaterial } from "@/data/materiales";
 import { getObra } from "@/data/obras";
 import { WEBSITE_ID } from "@/data/organizacion";
 import { TEMATICAS, getTematica } from "@/data/tematicas";
@@ -87,7 +88,7 @@ export default async function TematicaPage(
       url,
       items: materiales.map((m) => ({
         name: m.titulo,
-        url: absoluteUrl(`/tematicas/${tematica.slug}/${m.slug}`),
+        url: absoluteUrl(urlMaterial(m)),
       })),
     }),
   ];
@@ -158,7 +159,7 @@ export default async function TematicaPage(
             <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {materiales.map((material, i) => (
                 <BlurFade
-                  key={`${material.tematica}-${material.slug}`}
+                  key={urlMaterial(material)}
                   inView
                   direction="up"
                   offset={12}
@@ -166,7 +167,7 @@ export default async function TematicaPage(
                   blur="4px"
                   delay={0.08 * i}
                 >
-                  <MaterialCard material={material} tematica={tematica} />
+                  <MaterialCard material={material} />
                 </BlurFade>
               ))}
             </div>
@@ -179,10 +180,12 @@ export default async function TematicaPage(
         <div className="mx-auto max-w-6xl px-6 text-center">
           <p className="eyebrow text-gold">Formaciones 1 a 1</p>
           <h2 className="mx-auto mt-4 max-w-2xl font-display font-medium text-primary text-4xl md:text-5xl">
-            <PendienteTexto>
-              {tematica.conexionFormaciones}
-            </PendienteTexto>
+            {FORMACIONES.find((f) => f.tematica === tematica.slug)?.titulo ??
+              "Formación y acompañamiento personal"}
           </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            {tematica.conexionFormaciones}
+          </p>
           <Button
             asChild
             className="eyebrow mt-8 h-auto rounded-none px-10 py-5"

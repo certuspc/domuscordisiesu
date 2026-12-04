@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { FORMACIONES_INTRO } from "@/data/formaciones";
 import { MATERIALES, getMaterialesDeTematica } from "@/data/materiales";
 import {
+  IDENTIDAD,
   ORGANIZACION,
   ORGANIZATION_ID,
   WEBSITE_ID,
@@ -72,20 +73,16 @@ export default function HomePage() {
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-16 items-center">
           <div>
-            <p className="eyebrow text-primary">Domus Cordis Iesu</p>
-            <p className="mt-2 font-display text-lg italic text-muted-foreground">
-              El Corazón de Jesús, nuestro hogar.
+            <p className="eyebrow text-gold">Cor Iesu, domus nostra</p>
+            <h1 className="mt-5 font-display text-5xl md:text-6xl font-medium uppercase tracking-[0.08em] leading-[1.1] text-primary">
+              Domus Cordis Iesu
+            </h1>
+            <p className="mt-5 font-display text-2xl md:text-[1.7rem] italic leading-snug text-foreground">
+              El hogar bajo el reinado del Sagrado Corazón de Jesús.
             </p>
             <div className="my-8 h-px w-16 bg-gold" />
-            <h1 className="font-display text-4xl md:text-5xl lg:text-[3.4rem] font-medium leading-[1.15] text-primary">
-              <PendienteTexto>
-                {"[PENDIENTE: / · título principal de la home]"}
-              </PendienteTexto>
-            </h1>
-            <p className="mt-6 text-lg text-muted-foreground">
-              <PendienteTexto>
-                {"[PENDIENTE: / · bajada del hero]"}
-              </PendienteTexto>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              {ORGANIZACION.descripcion}
             </p>
             <Button
               asChild
@@ -108,10 +105,13 @@ export default function HomePage() {
           <div className="text-center">
             <p className="eyebrow text-gold">Temáticas</p>
             <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
-              <PendienteTexto>
-                {"[PENDIENTE: / · título de la sección de temáticas]"}
-              </PendienteTexto>
+              Ámbitos de formación
             </h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              Cuatro caminos de formación para cultivar la inteligencia,
+              fortalecer la vida familiar y crecer en el conocimiento y amor de
+              Dios.
+            </p>
             <div className="my-10">
               <Ornamento />
             </div>
@@ -158,7 +158,7 @@ export default function HomePage() {
             <div>
               <p className="eyebrow text-gold">Material gratuito · Formato PDF</p>
               <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
-                La formación de nuestras familias
+                {materialGratuito.titulo}
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                 {materialGratuito.descripcion}
@@ -214,6 +214,27 @@ export default function HomePage() {
             </div>
           </BlurFade>
         </div>
+      </section>
+
+      {/* Identidad */}
+      <section className="border-t border-border py-20 md:py-28">
+        <BlurFade inView direction="up" offset={12} duration={0.6} blur="4px">
+          <div className="mx-auto max-w-3xl px-6 text-center">
+            <p className="eyebrow text-gold">Identidad</p>
+            <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
+              «{IDENTIDAD.principio}»
+            </h2>
+            <div className="my-10">
+              <Ornamento />
+            </div>
+            <p className="text-lg leading-relaxed text-foreground">
+              {IDENTIDAD.proposito}
+            </p>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              {IDENTIDAD.doctrina}
+            </p>
+          </div>
+        </BlurFade>
       </section>
 
       {/* Cierre */}

@@ -9,7 +9,7 @@ export type ResultadoServicio = {
 };
 
 const PDF_PATH = "/descargas/el-corazon-de-jesus-nuestro-hogar.pdf";
-const SUBJECT = "La formación de nuestras familias — tu material";
+const SUBJECT = "El Corazón de Jesús, nuestro hogar — tu material";
 
 function escaparHtml(texto: string): string {
   return texto
@@ -24,7 +24,7 @@ function armarTexto(nombre: string, link: string): string {
   return [
     `¡Gracias, ${nombre}! Recibimos tu pedido.`,
     "",
-    'Ya podés descargar el material "La formación de nuestras familias":',
+    'Ya podés descargar el material "El Corazón de Jesús, nuestro hogar":',
     link,
     "",
     "Corazón Sacratísimo de Jesús, reinad en nuestras familias.",
@@ -43,7 +43,7 @@ function armarHtml(nombre: string, link: string): string {
 <tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:560px;max-width:100%;background:#f8f4ec;color:#3d2b24;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;">
 <tr><td style="padding:0 0 16px 0;font-family:Georgia,serif;font-size:26px;color:#6b1f27;">¡Gracias, ${n}! Recibimos tu pedido.</td></tr>
-<tr><td style="padding:0 0 24px 0;color:#3d2b24;">Ya podés descargar el material &ldquo;La formación de nuestras familias&rdquo;.</td></tr>
+<tr><td style="padding:0 0 24px 0;color:#3d2b24;">Ya podés descargar el material &ldquo;El Corazón de Jesús, nuestro hogar&rdquo;.</td></tr>
 <tr><td style="padding:0 0 32px 0;"><a href="${l}" style="display:inline-block;background:#6b1f27;color:#f8f4ec;text-decoration:none;padding:14px 28px;font-size:13px;text-transform:uppercase;letter-spacing:0.2em;">Descargar el PDF</a></td></tr>
 <tr><td style="padding:0 0 16px 0;"><div style="width:64px;height:1px;line-height:1px;font-size:1px;background:#b8955a;">&nbsp;</div></td></tr>
 <tr><td style="padding:0 0 8px 0;font-family:Georgia,serif;font-style:italic;color:#6b1f27;">Corazón Sacratísimo de Jesús, reinad en nuestras familias.</td></tr>
