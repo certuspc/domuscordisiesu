@@ -56,7 +56,7 @@ export default function Page() {
               { nombre: TITLE, href: "/terminos" },
             ]}
           />
-          <h1 className="mt-8 font-display text-4xl md:text-5xl font-medium leading-[1.15] text-primary">
+          <h1 className="mt-8 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
             {TITLE}
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">

@@ -140,7 +140,7 @@ export function LeadForm({ origen }: { origen: OrigenLead }) {
         {status === "sending" ? "Registrando…" : "Recibir el material"}
       </Button>
       {/* [PENDIENTE: /material-gratuito · cambiar la nota del formulario cuando el envío por correo esté activo (dominio verificado en Resend)] */}
-      <p className="text-center text-xs italic text-muted-foreground">
+      <p className="text-center text-sm text-muted-foreground">
         El envío por correo todavía no está habilitado. Al completar tus datos,
         podrás descargar el PDF aquí.
       </p>

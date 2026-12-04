@@ -38,6 +38,7 @@ export function buildLlmsTxt(): string {
     "",
     `- [Formaciones](${absoluteUrl("/formaciones")})`,
     `- [Biblioteca](${absoluteUrl("/biblioteca")})`,
+    `- [Tienda](${absoluteUrl("/tienda")})`,
     `- [Material gratuito](${absoluteUrl("/material-gratuito")})`,
     `- [Obras de arte](${absoluteUrl("/obras")})`,
     ""

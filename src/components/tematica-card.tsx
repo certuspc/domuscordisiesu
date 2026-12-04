@@ -18,10 +18,10 @@ export function TematicaCard({
         mostrarCredito={false}
         sizes="(min-width: 768px) 50vw, 100vw"
       />
-      <p className="mt-5 eyebrow text-gold">
+      <p className="mt-5 eyebrow text-gold-text">
         {cantidad} {cantidad === 1 ? "material" : "materiales"}
       </p>
-      <h3 className="mt-2 font-display text-3xl text-primary group-hover:underline underline-offset-4">
+      <h3 className="mt-2 font-display text-3xl font-semibold text-primary group-hover:underline underline-offset-4">
         {tematica.nombre}
       </h3>
       <p className="mt-2 text-muted-foreground">

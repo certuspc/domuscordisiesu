@@ -73,8 +73,8 @@ export default function HomePage() {
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-16 items-center">
           <div>
-            <p className="eyebrow text-gold">Cor Iesu, domus nostra</p>
-            <h1 className="mt-5 font-display text-5xl md:text-6xl font-medium uppercase tracking-[0.08em] leading-[1.1] text-primary">
+            <p className="eyebrow text-gold-text">Cor Iesu, domus nostra</p>
+            <h1 className="mt-5 font-display text-5xl md:text-6xl font-semibold uppercase tracking-[0.08em] leading-[1.1] text-primary">
               Domus Cordis Iesu
             </h1>
             <p className="mt-5 font-display text-2xl md:text-[1.7rem] italic leading-snug text-foreground">
@@ -103,8 +103,8 @@ export default function HomePage() {
       <section id="tematicas" className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center">
-            <p className="eyebrow text-gold">Temáticas</p>
-            <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
+            <p className="eyebrow text-gold-text">Temáticas</p>
+            <h2 className="mt-5 font-display font-semibold text-primary text-4xl md:text-5xl">
               Ámbitos de formación
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -156,8 +156,8 @@ export default function HomePage() {
           )}
           <BlurFade inView direction="up" offset={12} duration={0.6} blur="4px">
             <div>
-              <p className="eyebrow text-gold">Material gratuito · Formato PDF</p>
-              <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
+              <p className="eyebrow text-gold-text">Material gratuito · Formato PDF</p>
+              <h2 className="mt-5 font-display font-semibold text-primary text-4xl md:text-5xl">
                 {materialGratuito.titulo}
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
@@ -185,8 +185,8 @@ export default function HomePage() {
           />
           <BlurFade inView direction="up" offset={12} duration={0.6} blur="4px">
             <div>
-              <p className="eyebrow text-gold">Formaciones 1 a 1 · Remotas</p>
-              <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
+              <p className="eyebrow text-gold-text">Formaciones 1 a 1 · Remotas</p>
+              <h2 className="mt-5 font-display font-semibold text-primary text-4xl md:text-5xl">
                 <PendienteTexto>{FORMACIONES_INTRO.titulo}</PendienteTexto>
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
@@ -220,8 +220,8 @@ export default function HomePage() {
       <section className="border-t border-border py-20 md:py-28">
         <BlurFade inView direction="up" offset={12} duration={0.6} blur="4px">
           <div className="mx-auto max-w-3xl px-6 text-center">
-            <p className="eyebrow text-gold">Identidad</p>
-            <h2 className="mt-5 font-display font-medium text-primary text-4xl md:text-5xl">
+            <p className="eyebrow text-gold-text">Identidad</p>
+            <h2 className="mt-5 font-display font-semibold text-primary text-4xl md:text-5xl">
               «{IDENTIDAD.principio}»
             </h2>
             <div className="my-10">

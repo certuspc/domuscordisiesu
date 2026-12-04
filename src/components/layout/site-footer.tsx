@@ -7,13 +7,13 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <p className="eyebrow text-primary">Domus Cordis Iesu</p>
-            <p className="mt-3 text-sm italic text-muted-foreground">
+            <p className="font-display font-bold uppercase tracking-[0.16em] text-base text-primary">Domus Cordis Iesu</p>
+            <p className="mt-3 text-sm text-muted-foreground">
               Familia Cordis Iesu — El Corazón de Jesús, nuestro hogar.
             </p>
           </div>
           <div>
-            <p className="eyebrow text-gold">Temáticas</p>
+            <p className="eyebrow text-gold-text">Temáticas</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {TEMATICAS.map((tematica) => (
                 <li key={tematica.slug}>
@@ -28,7 +28,7 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-gold">El sitio</p>
+            <p className="eyebrow text-gold-text">El sitio</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
@@ -44,6 +44,14 @@ export function SiteFooter() {
                   className="text-foreground hover:text-primary transition-colors"
                 >
                   Biblioteca
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/tienda"
+                  className="text-foreground hover:text-primary transition-colors"
+                >
+                  Tienda
                 </Link>
               </li>
               <li>
@@ -81,7 +89,7 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
-        <div className="mt-12 border-t border-border pt-8 text-center text-xs text-muted-foreground">
+        <div className="mt-12 border-t border-border pt-8 text-center text-sm text-muted-foreground">
           © {new Date().getFullYear()} Domus Cordis Iesu
         </div>
       </div>

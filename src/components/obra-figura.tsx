@@ -50,7 +50,7 @@ export function ObraFigura({
         />
       )}
       {mostrarCredito && (
-        <figcaption className="mt-2 text-center text-xs italic text-muted-foreground">
+        <figcaption className="mt-2 text-center text-sm text-muted-foreground">
           {obra.titulo}, {obra.autor} ({obra.fecha})
         </figcaption>
       )}

@@ -129,6 +129,44 @@ export const MATERIALES: Material[] = [
     portada: null,
     obraId: "anunciacion-fra-angelico",
   },
+  {
+    slug: "kit-3d-pesebre-familiar",
+    tematica: "tradicion-y-cultura-catolica",
+    tematicasSecundarias: [],
+    titulo: "Kit 3D - Pesebre Familiar: Para armar en familia",
+    subtitulo:
+      "Navidad con Jesús · Kit tradicional de Navidad para recortar, armar y decorar el hogar.",
+    descripcion:
+      "Un material para vivir juntos la espera del Nacimiento de Jesús: papá, mamá y hermanos recortan, arman y decoran el hogar mientras acompañan a la Virgen María en los últimos días de su dulce espera. Que cada figura y cada adorno sea una oración de bienvenida para el Niño Dios.",
+    formato: "PDF",
+    paginas: 21,
+    indice: [
+      "Carta a la familia y materiales necesarios",
+      "Nuestro pesebre: figuras para recortar y armar",
+      "Guirnalda navideña del pesebre",
+      "Letras «Feliz Navidad» para colgar",
+      "Pesebre de mesa plegable",
+      "Ángeles para armar",
+      "Estampas y lemas: IHS, Christus natus est, Pax huic domui",
+      "Adornos navideños para el árbol",
+      "Pesebre tridimensional pop-up",
+    ],
+    paraQuien:
+      "Para familias con niños que quieren preparar juntos la casa y el corazón para recibir al Niño Jesús. Se imprime en casa en hojas A4 y se arma con tijeras, pegamento, cinta adhesiva, cartulina e hilo.",
+    gratuito: false,
+    // [PENDIENTE: /tematicas/tradicion-y-cultura-catolica/kit-3d-pesebre-familiar · precio de ejemplo (UYU 1.590): confirmar]
+    precio: { monto: 1590, moneda: "UYU" },
+    linkPago:
+      "[PENDIENTE: /tematicas/tradicion-y-cultura-catolica/kit-3d-pesebre-familiar · link de pago de Mercado Pago]",
+    archivo: null,
+    portada: {
+      src: "/materiales/kit-3d-pesebre-familiar.jpg",
+      ancho: 1200,
+      alto: 1200,
+      alt: "Portada del Kit 3D - Pesebre Familiar: la Sagrada Familia en el pesebre, con el buey, el burro y un cordero",
+    },
+    obraId: null,
+  },
 ];
 
 export function getMaterial(
