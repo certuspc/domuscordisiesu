@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { BibliotecaExplorador } from "@/components/biblioteca-explorador";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { MaterialCard } from "@/components/material-card";
 import { ObraFigura } from "@/components/obra-figura";
-import { PendienteTexto } from "@/components/pendiente-texto";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BlurFade } from "@/components/ui/blur-fade";
-import { MATERIALES, urlMaterial } from "@/data/materiales";
+import {
+  PRODUCTOS_CATALOGO,
+  getProductosPorCategoria,
+  urlProducto,
+} from "@/data/catalogo";
 import { WEBSITE_ID } from "@/data/organizacion";
+import {
+  CATEGORIAS,
+  ETAPAS_VIAJE,
+  getCategoria,
+  type CategoriaId,
+  type EtapaId,
+} from "@/data/taxonomia";
 import {
   createBreadcrumb,
   createCollectionPage,
@@ -16,7 +26,7 @@ import { absoluteUrl, openGraphMetadata } from "@/lib/site";
 
 const TITLE = "Biblioteca";
 const DESC =
-  "Biblioteca de Domus Cordis Iesu: recursos gratuitos y colecciones digitales completas, cuadernos de formación y materiales especializados.";
+  "Biblioteca de Domus Cordis Iesu: recursos gratuitos, guías individuales, kits y colecciones organizados por categoría y etapa del camino familiar.";
 const PATH = "/biblioteca";
 const URL_PAGINA = absoluteUrl(PATH);
 
@@ -32,9 +42,20 @@ export const metadata: Metadata = {
   }),
 };
 
-export default function BibliotecaPage() {
-  const gratuitos = MATERIALES.filter((m) => m.gratuito);
-  const dePago = MATERIALES.filter((m) => !m.gratuito);
+export default async function BibliotecaPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ etapa?: string; categoria?: string }>;
+}) {
+  const sp = (await searchParams) ?? {};
+  const etapaValida: EtapaId | "todas" = ETAPAS_VIAJE.some(
+    (e) => e.id === sp.etapa
+  )
+    ? (sp.etapa as EtapaId)
+    : "todas";
+  const categoriaValida: CategoriaId | "todas" = getCategoria(sp.categoria ?? "")
+    ? (sp.categoria as CategoriaId)
+    : "todas";
 
   return (
     <>
@@ -62,9 +83,9 @@ export default function BibliotecaPage() {
               id: `${URL_PAGINA}#itemlist`,
               name: TITLE,
               url: URL_PAGINA,
-              items: MATERIALES.map((m) => ({
-                name: m.titulo,
-                url: absoluteUrl(urlMaterial(m)),
+              items: PRODUCTOS_CATALOGO.map((p) => ({
+                name: p.titulo,
+                url: absoluteUrl(urlProducto(p)),
               })),
             }),
           ],
@@ -81,14 +102,16 @@ export default function BibliotecaPage() {
                 { nombre: "Biblioteca", href: PATH },
               ]}
             />
-            <p className="mt-8 eyebrow text-gold-text">Biblioteca</p>
+            <p className="mt-8 eyebrow text-gold-text">
+              7 categorías · 4 etapas del camino
+            </p>
             <h1 className="mt-4 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
               Biblioteca
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              <PendienteTexto>
-                {"[PENDIENTE: /biblioteca · bajada de la biblioteca]"}
-              </PendienteTexto>
+              Materiales descargables, recursos educativos y colecciones para
+              acompañar a los padres desde el cambio de mentalidad hasta la vida
+              católica cotidiana en el hogar.
             </p>
           </div>
           <ObraFigura
@@ -99,68 +122,46 @@ export default function BibliotecaPage() {
         </div>
       </section>
 
-      {/* Gratuito */}
-      <section className="py-20 md:py-28">
+      {/* Accesos por categoría */}
+      <section className="border-t border-border bg-parchment py-16">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold-text">Gratuito</p>
-          <h2 className="mt-4 font-display font-semibold text-primary text-4xl md:text-5xl">
-            Biblioteca gratuita
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Recursos seleccionados, fichas de santos, actividades, lecturas,
-            oraciones y materiales descargables.
-          </p>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {gratuitos.map((material, i) => (
-              <BlurFade
-                key={urlMaterial(material)}
-                inView
-                direction="up"
-                offset={12}
-                duration={0.6}
-                blur="4px"
-                delay={0.08 * i}
-              >
-                <MaterialCard material={material} />
-              </BlurFade>
-            ))}
+          <p className="eyebrow text-gold-text">Explorar por categoría</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {CATEGORIAS.map((cat) => {
+              const count = getProductosPorCategoria(cat.slug).length;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/biblioteca/${cat.slug}`}
+                  className="border border-border bg-background p-5 hover:border-primary transition-colors"
+                >
+                  <p className="eyebrow text-gold-text">
+                    {count} {count === 1 ? "propuesta" : "propuestas"}
+                  </p>
+                  <h2 className="mt-2 font-display text-2xl font-semibold text-primary">
+                    {cat.nombre}
+                  </h2>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {cat.subcategorias.length} subcategorías
+                  </p>
+                </Link>
+              );
+            })}
           </div>
-          <p className="mt-10 text-sm">
-            <PendienteTexto>
-              {
-                "[PENDIENTE: /biblioteca · recursos gratuitos: fichas de santos, actividades, lecturas, oraciones]"
-              }
-            </PendienteTexto>
-          </p>
         </div>
       </section>
 
-      {/* De pago */}
-      <section className="border-t border-border bg-parchment py-20 md:py-28">
+      {/* Explorador completo con filtros */}
+      <section className="border-t border-border py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold-text">De pago</p>
-          <h2 className="mt-4 font-display font-semibold text-primary text-4xl md:text-5xl">
-            Colecciones digitales
+          <p className="eyebrow text-gold-text">Catálogo completo</p>
+          <h2 className="mt-3 mb-8 font-display font-semibold text-primary text-4xl md:text-5xl">
+            Explorá recursos, kits y colecciones
           </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Colecciones digitales completas, cuadernos de formación y materiales
-            especializados.
-          </p>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {dePago.map((material, i) => (
-              <BlurFade
-                key={urlMaterial(material)}
-                inView
-                direction="up"
-                offset={12}
-                duration={0.6}
-                blur="4px"
-                delay={0.08 * i}
-              >
-                <MaterialCard material={material} />
-              </BlurFade>
-            ))}
-          </div>
+          <BibliotecaExplorador
+            categoriaInicial={categoriaValida}
+            etapaInicial={etapaValida}
+          />
         </div>
       </section>
     </>

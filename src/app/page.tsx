@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { GaleriaObras } from "@/components/galeria-obras";
 import BlurText from "@/components/BlurText";
+import { GaleriaObras } from "@/components/galeria-obras";
 import { ObraFigura } from "@/components/obra-figura";
 import { Ornamento } from "@/components/ornamento";
-import { PendienteTexto } from "@/components/pendiente-texto";
+import { ProductoCard } from "@/components/producto-card";
 import { JsonLd } from "@/components/seo/json-ld";
-import { TematicaCard } from "@/components/tematica-card";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { Button } from "@/components/ui/button";
-import { FORMACIONES_INTRO } from "@/data/formaciones";
-import { MATERIALES, getMaterialesDeTematica } from "@/data/materiales";
+import { ACADEMIA_INFO } from "@/data/academia";
+import { ACOMPANAMIENTO_INTRO } from "@/data/acompanamiento";
+import {
+  PRODUCTOS_CATALOGO,
+  getProducto,
+  getProductosPorCategoria,
+} from "@/data/catalogo";
+import { COLECCIONES_TEMATICAS } from "@/data/colecciones";
+import { ORDO_DIE } from "@/data/ordo-die";
 import {
   IDENTIDAD,
   ORGANIZACION,
   ORGANIZATION_ID,
   WEBSITE_ID,
 } from "@/data/organizacion";
-import { TEMATICAS } from "@/data/tematicas";
+import { CATEGORIAS, ETAPAS_VIAJE } from "@/data/taxonomia";
 import { createItemList, createWebPage } from "@/lib/schema-builder";
 import { absoluteUrl, openGraphMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -39,7 +45,17 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const materialGratuito = MATERIALES.find((m) => m.gratuito)!;
+  const materialGratuito = getProducto("el-corazon-de-jesus-nuestro-hogar")!;
+  const recomendados = PRODUCTOS_CATALOGO.filter(
+    (p) => p.destacadoHome === "recomendado"
+  );
+  const novedades = PRODUCTOS_CATALOGO.filter(
+    (p) => p.destacadoHome === "novedad"
+  );
+  const temporada = PRODUCTOS_CATALOGO.filter(
+    (p) => p.destacadoHome === "temporada"
+  );
+  const coleccionesDestacadas = COLECCIONES_TEMATICAS.filter((c) => c.destacada);
   const waHref = whatsappHref();
 
   return (
@@ -58,11 +74,11 @@ export default function HomePage() {
             }),
             createItemList({
               id: `${HOME_URL}#itemlist`,
-              name: "Temáticas",
+              name: "Categorías de la Biblioteca",
               url: HOME_URL,
-              items: TEMATICAS.map((t) => ({
-                name: t.nombre,
-                url: absoluteUrl(`/tematicas/${t.slug}`),
+              items: CATEGORIAS.map((c) => ({
+                name: c.nombre,
+                url: absoluteUrl(`/biblioteca/${c.slug}`),
               })),
             }),
           ],
@@ -82,14 +98,22 @@ export default function HomePage() {
             </p>
             <div className="my-8 h-px w-16 bg-gold" />
             <p className="text-lg leading-relaxed text-muted-foreground">
-              {ORGANIZACION.descripcion}
+              Plataforma de formación integral para familias: biblioteca,
+              academia, herramientas digitales y acompañamiento personalizado para
+              educar en la verdad y construir una cultura católica en el hogar.
             </p>
-            <Button
-              asChild
-              className="eyebrow mt-10 h-auto rounded-none px-10 py-5"
-            >
-              <Link href="#tematicas">Ver las temáticas</Link>
-            </Button>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Button asChild className="eyebrow h-auto rounded-none px-9 py-5">
+                <Link href="#camino">Por dónde empezar</Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="eyebrow h-auto rounded-none px-9 py-5"
+              >
+                <Link href="/tienda">Ver la Tienda</Link>
+              </Button>
+            </div>
           </div>
           <ObraFigura
             id="anunciacion-fra-angelico"
@@ -99,27 +123,76 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Temáticas */}
-      <section id="tematicas" className="py-20 md:py-28">
+      {/* El viaje formativo en 4 etapas */}
+      <section
+        id="camino"
+        className="border-t border-border bg-parchment py-20 md:py-28"
+      >
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center">
-            <p className="eyebrow text-gold-text">Temáticas</p>
-            <h2 className="mt-5 font-display font-semibold text-primary text-4xl md:text-5xl">
-              Ámbitos de formación
+            <p className="eyebrow text-gold-text">Recorrido formativo</p>
+            <h2 className="mt-4 font-display font-semibold text-primary text-4xl md:text-5xl">
+              Un camino gradual para tu familia
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Cuatro caminos de formación para cultivar la inteligencia,
-              fortalecer la vida familiar y crecer en el conocimiento y amor de
-              Dios.
+              Desde un padre que solo busca alejar a sus hijos de las pantallas
+              hasta la familia que desea recuperar las tradiciones católicas en
+              el hogar.
             </p>
             <div className="my-10">
               <Ornamento />
             </div>
           </div>
-          <div className="grid gap-12 md:grid-cols-2">
-            {TEMATICAS.map((tematica, i) => (
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {ETAPAS_VIAJE.map((et) => (
+              <div
+                key={et.id}
+                className="flex flex-col border border-border bg-background p-6"
+              >
+                <p className="eyebrow text-gold-text">Etapa 0{et.orden}</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-primary">
+                  {et.nombre}
+                </h3>
+                <p className="mt-2 text-sm italic text-foreground">
+                  {et.subtitulo}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground flex-1">
+                  {et.puntoDePartida}
+                </p>
+                <Link
+                  href={`/biblioteca?etapa=${et.id}`}
+                  className="mt-5 inline-block eyebrow text-primary hover:underline underline-offset-4"
+                >
+                  Ver materiales →
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Recomendados para comenzar (Etapa 1) */}
+      <section className="border-t border-border py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-gold-text">Etapa 1 · Puerta de entrada</p>
+              <h2 className="mt-3 font-display font-semibold text-primary text-4xl md:text-5xl">
+                Recomendados para comenzar
+              </h2>
+            </div>
+            <Link
+              href="/biblioteca"
+              className="eyebrow text-primary hover:underline underline-offset-4"
+            >
+              Ver toda la Biblioteca →
+            </Link>
+          </div>
+          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {recomendados.map((producto, i) => (
               <BlurFade
-                key={tematica.slug}
+                key={producto.slug}
                 inView
                 direction="up"
                 offset={12}
@@ -127,12 +200,164 @@ export default function HomePage() {
                 blur="4px"
                 delay={0.08 * i}
               >
-                <TematicaCard
-                  tematica={tematica}
-                  cantidad={getMaterialesDeTematica(tematica.slug).length}
-                />
+                <ProductoCard producto={producto} />
               </BlurFade>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Colecciones de temporada */}
+      <section className="border-t border-border bg-parchment py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-gold-text">Colecciones y temporadas</p>
+              <h2 className="mt-3 font-display font-semibold text-primary text-4xl md:text-5xl">
+                Especial de temporada y kits
+              </h2>
+            </div>
+            <Link
+              href="/colecciones"
+              className="eyebrow text-primary hover:underline underline-offset-4"
+            >
+              Todas las colecciones →
+            </Link>
+          </div>
+
+          <div className="mt-12 grid gap-10 md:grid-cols-3">
+            {coleccionesDestacadas.map((col) => (
+              <Link
+                key={col.slug}
+                href={`/colecciones/${col.slug}`}
+                className="group border border-border bg-background p-6"
+              >
+                <ObraFigura
+                  id={col.obraId}
+                  aspecto="4/3"
+                  mostrarCredito={false}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                />
+                <p className="mt-4 eyebrow text-gold-text">{col.temporada}</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-primary group-hover:underline underline-offset-4">
+                  {col.titulo}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {col.bajada}
+                </p>
+              </Link>
+            ))}
+          </div>
+
+          {temporada.length > 0 && (
+            <div className="mt-14 border-t border-border pt-12">
+              <p className="eyebrow text-gold-text">Destacados de Navidad</p>
+              <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+                {temporada.map((p) => (
+                  <ProductoCard key={p.slug} producto={p} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 7 Categorías de la Biblioteca */}
+      <section className="border-t border-border py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="text-center">
+            <p className="eyebrow text-gold-text">Biblioteca</p>
+            <h2 className="mt-4 font-display font-semibold text-primary text-4xl md:text-5xl">
+              Siete áreas de estudio y vida familiar
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
+              Cada recurso existe una sola vez y puede adquirirse individualmente
+              (US$ 9), en kits (-15% / -20%) o en colecciones (-10% adicional).
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {CATEGORIAS.map((cat) => {
+              const count = getProductosPorCategoria(cat.slug).length;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/biblioteca/${cat.slug}`}
+                  className="group border border-border bg-parchment p-7 hover:border-primary transition-colors"
+                >
+                  <p className="eyebrow text-gold-text">
+                    {count} {count === 1 ? "propuesta" : "propuestas"}
+                  </p>
+                  <h3 className="mt-2 font-display text-3xl font-semibold text-primary group-hover:underline underline-offset-4">
+                    {cat.nombre}
+                  </h3>
+                  <p className="mt-3 text-base text-muted-foreground">
+                    {cat.bajada}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Novedades / Kits formativos */}
+      {novedades.length > 0 && (
+        <section className="border-t border-border bg-parchment py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow text-gold-text">Tienda · Novedades</p>
+                <h2 className="mt-3 font-display font-semibold text-primary text-4xl md:text-5xl">
+                  Kits y colecciones destacadas
+                </h2>
+              </div>
+              <Link
+                href="/tienda"
+                className="eyebrow text-primary hover:underline underline-offset-4"
+              >
+                Ver toda la Tienda →
+              </Link>
+            </div>
+            <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+              {novedades.map((producto) => (
+                <ProductoCard key={producto.slug} producto={producto} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Academia y Ordo Die */}
+      <section className="border-t border-border py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6 grid gap-10 md:grid-cols-2">
+          <div className="border border-border bg-parchment p-8 md:p-10 flex flex-col">
+            <p className="eyebrow text-gold-text">Academia</p>
+            <h2 className="mt-3 font-display text-3xl md:text-4xl font-semibold text-primary">
+              {ACADEMIA_INFO.titulo}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground flex-1">
+              {ACADEMIA_INFO.subtitulo}
+            </p>
+            <div className="mt-8">
+              <Button asChild className="eyebrow h-auto rounded-none px-8 py-4">
+                <Link href="/academia">Explorar la Academia</Link>
+              </Button>
+            </div>
+          </div>
+
+          <div className="border border-border bg-parchment p-8 md:p-10 flex flex-col">
+            <p className="eyebrow text-gold-text">{ORDO_DIE.eyebrow}</p>
+            <h2 className="mt-3 font-display text-3xl md:text-4xl font-semibold text-primary">
+              {ORDO_DIE.nombre}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground flex-1">
+              {ORDO_DIE.bajada}
+            </p>
+            <div className="mt-8">
+              <Button asChild className="eyebrow h-auto rounded-none px-8 py-4">
+                <Link href="/ordo-die">Conocer Ordo Die</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -156,7 +381,9 @@ export default function HomePage() {
           )}
           <BlurFade inView direction="up" offset={12} duration={0.6} blur="4px">
             <div>
-              <p className="eyebrow text-gold-text">Material gratuito · Formato PDF</p>
+              <p className="eyebrow text-gold-text">
+                Material gratuito · Formato PDF
+              </p>
               <h2 className="mt-5 font-display font-semibold text-primary text-4xl md:text-5xl">
                 {materialGratuito.titulo}
               </h2>
@@ -176,7 +403,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Formaciones */}
+      {/* Acompañamiento personalizado */}
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-16 items-center">
           <ObraFigura
@@ -185,19 +412,21 @@ export default function HomePage() {
           />
           <BlurFade inView direction="up" offset={12} duration={0.6} blur="4px">
             <div>
-              <p className="eyebrow text-gold-text">Formaciones 1 a 1 · Remotas</p>
+              <p className="eyebrow text-gold-text">
+                Servicios personalizados · 1 a 1
+              </p>
               <h2 className="mt-5 font-display font-semibold text-primary text-4xl md:text-5xl">
-                <PendienteTexto>{FORMACIONES_INTRO.titulo}</PendienteTexto>
+                {ACOMPANAMIENTO_INTRO.titulo}
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                <PendienteTexto>{FORMACIONES_INTRO.bajada}</PendienteTexto>
+                {ACOMPANAMIENTO_INTRO.bajada}
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button
                   asChild
                   className="eyebrow h-auto rounded-none px-10 py-5"
                 >
-                  <Link href="/formaciones">Ver las formaciones</Link>
+                  <Link href="/acompanamiento">Solicitar acompañamiento</Link>
                 </Button>
                 {waHref && (
                   <Button
@@ -232,6 +461,9 @@ export default function HomePage() {
             </p>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
               {IDENTIDAD.doctrina}
+            </p>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              {IDENTIDAD.filosofia}
             </p>
           </div>
         </BlurFade>

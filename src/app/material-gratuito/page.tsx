@@ -6,9 +6,9 @@ import { LeadForm } from "@/components/lead-form";
 import { Ornamento } from "@/components/ornamento";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
-import { MATERIALES } from "@/data/materiales";
+import { getProducto, urlProducto } from "@/data/catalogo";
 import { ORGANIZATION_ID, WEBSITE_ID } from "@/data/organizacion";
-import { getTematica } from "@/data/tematicas";
+import { getCategoria } from "@/data/taxonomia";
 import {
   createOffer,
   createProduct,
@@ -37,12 +37,10 @@ export const metadata: Metadata = {
 const SOMBRA_FIGURA = "w-full max-w-lg";
 
 export default function MaterialGratuitoPage() {
-  const material = MATERIALES.find((m) => m.gratuito)!;
+  const material = getProducto("el-corazon-de-jesus-nuestro-hogar")!;
   const portada = material.portada!;
-  const tematica = getTematica(material.tematica)!;
-  const urlMaterial = absoluteUrl(
-    `/tematicas/${material.tematica}/${material.slug}`
-  );
+  const categoria = getCategoria(material.categoria)!;
+  const urlMaterial = absoluteUrl(urlProducto(material));
 
   return (
     <>
@@ -65,10 +63,10 @@ export default function MaterialGratuitoPage() {
               url: urlMaterial,
               image: absoluteUrl(portada.src),
               brandId: ORGANIZATION_ID,
-              category: tematica.nombre,
+              category: categoria.nombre,
               offers: createOffer({
                 price: 0,
-                priceCurrency: "UYU",
+                priceCurrency: "USD",
                 url: urlMaterial,
                 sellerId: ORGANIZATION_ID,
               }),

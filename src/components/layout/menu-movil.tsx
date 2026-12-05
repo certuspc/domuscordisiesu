@@ -31,7 +31,7 @@ export function MenuMovil({
     <>
       <button
         type="button"
-        className="md:hidden inline-flex h-11 w-11 items-center justify-center text-primary"
+        className="lg:hidden inline-flex h-11 w-11 items-center justify-center text-primary"
         aria-expanded={abierto}
         aria-controls="menu-movil"
         aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
@@ -47,7 +47,7 @@ export function MenuMovil({
         <nav
           id="menu-movil"
           aria-label="Principal"
-          className="md:hidden absolute inset-x-0 top-full z-40 border-b border-border bg-background shadow-lg"
+          className="lg:hidden absolute inset-x-0 top-full z-40 border-b border-border bg-background shadow-lg"
         >
           <ul>
             {items.map((item) => (
