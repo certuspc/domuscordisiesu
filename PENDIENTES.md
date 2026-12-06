@@ -3,7 +3,7 @@
 > Generado por `npm run gen:pendientes` (scripts/gen-pendientes.mjs). No editar a mano.
 > Para resolver un pendiente, reemplazá el texto `[PENDIENTE: …]` en el archivo indicado.
 
-Total: 26
+Total: 38
 
 ## global
 
@@ -19,43 +19,100 @@ Total: 26
 - [ ] SENDER_API_TOKEN de la cuenta de Sender — `.env.example:16`
 - [ ] SENDER_GROUP_ID del grupo de nurturing — `.env.example:18`
 
-## /biblioteca
+## /catalogo/${slug}
 
-- [ ] bajada de la biblioteca — `src/app/biblioteca/page.tsx:90`
-- [ ] recursos gratuitos: fichas de santos, actividades, lecturas, oraciones — `src/app/biblioteca/page.tsx:131`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:63`
 
-## /formaciones
+## /catalogo/adviento-en-familia
 
-- [ ] número de WhatsApp para el botón de consulta — `src/app/formaciones/page.tsx:154`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:289`
+
+## /catalogo/coleccion-camino-integral-familia
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:574`
+
+## /catalogo/coleccion-formacion-de-la-familia
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:201`
+
+## /catalogo/coleccion-navidad-con-jesus
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:607`
+
+## /catalogo/decoracion-navidena-hogar
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:362`
+
+## /catalogo/kit-cambio-de-mentalidad
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:122`
+
+## /catalogo/kit-completo-navidad
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:522`
+
+## /catalogo/kit-fe-y-vida-espiritual
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:246`
+
+## /catalogo/kit-fundamentos-educacion-clasica
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:160`
+
+## /catalogo/navidad-para-aprender
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:434`
+
+## /catalogo/navidad-para-regalar
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:397`
+
+## /catalogo/pesebres-para-armar
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:322`
+
+## /catalogo/preparacion-espiritual-navidad
+
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:469`
+
+## /colecciones/coleccion-de-cuaresma
+
+- [ ] descripción y materiales de Cuaresma — `src/data/colecciones.ts:151`
+
+## /colecciones/mes-de-maria
+
+- [ ] descripción y materiales del Mes de María — `src/data/colecciones.ts:182`
+
+## /colecciones/mes-del-sagrado-corazon
+
+- [ ] descripción y materiales del Mes del Sagrado Corazón — `src/data/colecciones.ts:197`
+
+## /colecciones/semana-santa
+
+- [ ] descripción y materiales de Semana Santa — `src/data/colecciones.ts:167`
+
+## /contacto
+
+- [ ] número de WhatsApp en NEXT_PUBLIC_WHATSAPP_NUMBER — `src/app/contacto/page.tsx:88`
 
 ## /material-gratuito
 
 - [ ] cambiar la nota del formulario cuando el envío por correo esté activo (dominio verificado en Resend) — `src/components/lead-form.tsx:142`
 
+## /ordo-die
+
+- [ ] documentar las funcionalidades reales exactas según lo que hace la aplicación — `src/data/ordo-die.ts:9`
+- [ ] listar las funcionalidades concretas de Ordo Die según lo que realmente hace la aplicación — `src/data/ordo-die.ts:11`
+- [ ] guía paso a paso de cómo utilizar Ordo Die — `src/data/ordo-die.ts:12`
+- [ ] explicar cómo utilizar Ordo Die y requisitos de acceso o descarga — `src/data/ordo-die.ts:14`
+- [ ] link de acceso o descarga de Ordo Die — `src/data/ordo-die.ts:15`
+- [ ] link de acceso o descarga de Ordo Die — `src/data/ordo-die.ts:16`
+- [ ] tutoriales, novedades y canal de soporte — `src/data/ordo-die.ts:17`
+- [ ] cargar tutoriales, guías, novedades y soporte técnico — `src/data/ordo-die.ts:19`
+
 ## /privacidad
 
 - [ ] texto de la política de privacidad — `src/app/privacidad/page.tsx:10`
-
-## /tematicas/formacion-de-la-familia/coleccion-formacion-de-la-familia
-
-- [ ] descripción de la colección — `src/data/materiales.ts:62`
-- [ ] para quién es — `src/data/materiales.ts:74`
-- [ ] precio de ejemplo (UYU 8.900): confirmar — `src/data/materiales.ts:76`
-- [ ] link de pago de Mercado Pago — `src/data/materiales.ts:79`
-
-## /tematicas/formacion-de-la-familia/los-cuatro-temperamentos
-
-- [ ] índice de contenidos — `src/data/materiales.ts:95`
-- [ ] para quién es — `src/data/materiales.ts:98`
-- [ ] precio de ejemplo (UYU 1.590): confirmar — `src/data/materiales.ts:100`
-- [ ] link de pago de Mercado Pago — `src/data/materiales.ts:103`
-
-## /tematicas/tradicion-y-cultura-catolica/navidad-con-jesus
-
-- [ ] índice de contenidos — `src/data/materiales.ts:119`
-- [ ] para quién es — `src/data/materiales.ts:122`
-- [ ] precio de ejemplo (UYU 4.900): confirmar — `src/data/materiales.ts:124`
-- [ ] link de pago de Mercado Pago — `src/data/materiales.ts:127`
 
 ## /terminos
 

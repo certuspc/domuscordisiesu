@@ -1,11 +1,13 @@
-import { MATERIALES } from "@/data/materiales";
-import { TEMATICAS } from "@/data/tematicas";
+import { PRODUCTOS_CATALOGO, urlProducto } from "@/data/catalogo";
+import { COLECCIONES_TEMATICAS } from "@/data/colecciones";
+import { CATEGORIAS } from "@/data/taxonomia";
 import { absoluteUrl } from "@/lib/site";
 
 export const SITEMAP_CATEGORIAS = [
   "paginas",
-  "tematicas",
-  "materiales",
+  "categorias",
+  "catalogo",
+  "colecciones",
 ] as const;
 
 export type SitemapCategoria = (typeof SITEMAP_CATEGORIAS)[number];
@@ -31,14 +33,34 @@ export function getEntradas(categoria: SitemapCategoria): SitemapEntrada[] {
       return [
         { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1.0 },
         {
-          url: absoluteUrl("/formaciones"),
+          url: absoluteUrl("/biblioteca"),
+          changeFrequency: "weekly",
+          priority: 0.9,
+        },
+        {
+          url: absoluteUrl("/colecciones"),
           changeFrequency: "weekly",
           priority: 0.8,
         },
         {
-          url: absoluteUrl("/biblioteca"),
+          url: absoluteUrl("/academia"),
           changeFrequency: "weekly",
           priority: 0.8,
+        },
+        {
+          url: absoluteUrl("/ordo-die"),
+          changeFrequency: "weekly",
+          priority: 0.8,
+        },
+        {
+          url: absoluteUrl("/acompanamiento"),
+          changeFrequency: "weekly",
+          priority: 0.8,
+        },
+        {
+          url: absoluteUrl("/tienda"),
+          changeFrequency: "weekly",
+          priority: 0.9,
         },
         {
           url: absoluteUrl("/material-gratuito"),
@@ -46,22 +68,38 @@ export function getEntradas(categoria: SitemapCategoria): SitemapEntrada[] {
           priority: 0.9,
         },
         {
+          url: absoluteUrl("/nosotros"),
+          changeFrequency: "weekly",
+          priority: 0.6,
+        },
+        {
+          url: absoluteUrl("/contacto"),
+          changeFrequency: "weekly",
+          priority: 0.6,
+        },
+        {
           url: absoluteUrl("/obras"),
           changeFrequency: "weekly",
           priority: 0.3,
         },
       ];
-    case "tematicas":
-      return TEMATICAS.map((tematica) => ({
-        url: absoluteUrl(`/tematicas/${tematica.slug}`),
+    case "categorias":
+      return CATEGORIAS.map((cat) => ({
+        url: absoluteUrl(`/biblioteca/${cat.slug}`),
         changeFrequency: "weekly",
         priority: 0.8,
       }));
-    case "materiales":
-      return MATERIALES.map((material) => ({
-        url: absoluteUrl(`/tematicas/${material.tematica}/${material.slug}`),
+    case "catalogo":
+      return PRODUCTOS_CATALOGO.map((producto) => ({
+        url: absoluteUrl(urlProducto(producto)),
         changeFrequency: "weekly",
         priority: 0.7,
+      }));
+    case "colecciones":
+      return COLECCIONES_TEMATICAS.map((col) => ({
+        url: absoluteUrl(`/colecciones/${col.slug}`),
+        changeFrequency: "weekly",
+        priority: 0.8,
       }));
   }
 }

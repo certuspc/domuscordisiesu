@@ -8,6 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
   --color-parchment: var(--parchment);
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-serif: var(--font-garamond), Georgia, serif;
@@ -90,6 +91,7 @@
   --input: oklch(0.78 0.04 75);
   --ring: oklch(0.68 0.09 80);
   --gold: oklch(0.66 0.09 78);
+  --gold-text: oklch(0.52 0.09 72);
   --parchment: oklch(0.945 0.028 82);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -122,9 +124,10 @@
 
 @utility eyebrow {
   font-family: var(--font-display);
-  letter-spacing: 0.32em;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 @utility ornament-rule {
