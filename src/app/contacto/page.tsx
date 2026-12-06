@@ -57,8 +57,8 @@ export default function ContactoPage() {
         }}
       />
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-4xl px-6">
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <Breadcrumbs
             items={[
               { nombre: "Inicio", href: "/" },

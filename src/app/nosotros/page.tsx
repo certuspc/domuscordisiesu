@@ -6,7 +6,6 @@ import { Ornamento } from "@/components/ornamento";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { IDENTIDAD, ORGANIZACION, WEBSITE_ID } from "@/data/organizacion";
-import { ETAPAS_VIAJE } from "@/data/taxonomia";
 import { createBreadcrumb, createWebPage } from "@/lib/schema-builder";
 import { absoluteUrl, openGraphMetadata } from "@/lib/site";
 
@@ -53,26 +52,26 @@ export default function NosotrosPage() {
         }}
       />
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-16 items-center">
-          <div>
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div className="min-w-0">
             <Breadcrumbs
               items={[
                 { nombre: "Inicio", href: "/" },
                 { nombre: "Nosotros", href: PATH },
               ]}
             />
-            <p className="mt-8 eyebrow text-gold-text">Identidad y propósito</p>
+            <p className="mt-8 eyebrow text-gold-text">Identidad</p>
             <h1 className="mt-4 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
               {IDENTIDAD.principio}
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-foreground">
+            <p className="mt-5 text-lg leading-relaxed text-foreground">
               {IDENTIDAD.proposito}
             </p>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted-foreground">
               {IDENTIDAD.doctrina}
             </p>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted-foreground">
               {IDENTIDAD.filosofia}
             </p>
           </div>
@@ -84,48 +83,29 @@ export default function NosotrosPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-parchment py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center max-w-3xl mx-auto">
-            <p className="eyebrow text-gold-text">Nuestro enfoque</p>
-            <h2 className="mt-4 font-display font-semibold text-primary text-4xl md:text-5xl">
-              Formar a los padres, recuperar la vida familiar
-            </h2>
-            <div className="my-8">
-              <Ornamento />
-            </div>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              {ORGANIZACION.lema} Creemos que la educación clásica no consiste en
-              replicar un programa escolar moderno, sino en cambiar la
-              mentalidad, formar al ser humano en su dimensión material y
-              sobrenatural, y construir una cultura católica viva dentro del
-              hogar.
-            </p>
+      <section className="border-t border-border bg-parchment py-16 md:py-24 text-center">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="eyebrow text-gold-text">Propósito</p>
+          <h2 className="mt-4 font-display font-semibold text-primary text-3xl md:text-4xl">
+            {ORGANIZACION.lema}
+          </h2>
+          <div className="my-8">
+            <Ornamento />
           </div>
-
-          <div className="mt-14 grid gap-8 md:grid-cols-2">
-            {ETAPAS_VIAJE.map((et) => (
-              <div
-                key={et.id}
-                className="border border-border bg-background p-8"
-              >
-                <p className="eyebrow text-gold-text">Etapa {et.orden}</p>
-                <h3 className="mt-2 font-display text-2xl font-semibold text-primary">
-                  {et.nombre}
-                </h3>
-                <p className="mt-2 text-base italic text-foreground">
-                  {et.subtitulo}
-                </p>
-                <p className="mt-3 text-base text-muted-foreground">
-                  {et.descripcion}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Button asChild className="eyebrow h-auto rounded-none px-10 py-5">
-              <Link href="/biblioteca">Explorar la Biblioteca</Link>
+          <p className="text-lg leading-relaxed text-muted-foreground">
+            Acompañamos a las familias a cultivar la fe católica, las virtudes,
+            las buenas lecturas y una vida doméstica ordenada en torno a Cristo.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Button asChild className="eyebrow h-auto rounded-none px-9 py-4">
+              <Link href="/tienda">Explorar la Tienda</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="eyebrow h-auto rounded-none px-9 py-4"
+            >
+              <Link href="/contenidos">Ver Contenidos</Link>
             </Button>
           </div>
         </div>

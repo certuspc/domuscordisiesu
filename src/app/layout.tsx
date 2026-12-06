@@ -41,10 +41,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${cormorant.variable} ${garamond.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground overflow-x-clip">
         <SiteGraph />
         <SiteHeader />
-        <main className="flex-1">
+        <main className="flex-1 min-w-0 overflow-x-clip">
           <MotionProvider>{children}</MotionProvider>
         </main>
         <SiteFooter />

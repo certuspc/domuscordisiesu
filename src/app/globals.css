@@ -116,18 +116,20 @@
     @apply bg-background text-foreground;
     font-family: var(--font-serif);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
   html {
     @apply font-sans;
+    overflow-x: clip;
   }
 }
 
 @utility eyebrow {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
 }
 
 @utility ornament-rule {
@@ -138,7 +140,7 @@
   &::before, &::after {
     content: "";
     height: 1px;
-    width: 4rem;
+    width: min(4rem, 18vw);
     background: var(--gold);
   }
 }
@@ -151,6 +153,10 @@
   color: oklch(0.35 0.08 60);
   padding: 0.1em 0.35em;
   border: 1px dashed oklch(0.7 0.12 80);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  display: inline-block;
+  max-width: 100%;
 }
 
 @utility marco-obra {

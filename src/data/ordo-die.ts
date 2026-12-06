@@ -1,11 +1,11 @@
 export const ORDO_DIE = {
   nombre: "Ordo Die",
-  eyebrow: "Tecnología · Aplicación digital",
+  eyebrow: "Aplicación digital",
   titulo: "Ordo Die — Ordenar la vida cristiana día a día",
   bajada:
-    "Herramienta digital propia de Domus Cordis Iesu para acompañar el ritmo litúrgico, la oración y la organización de la vida espiritual en la familia.",
+    "Herramienta digital de Domus Cordis Iesu para acompañar el calendario litúrgico, los santos y la vida de oración en la familia.",
   proposito:
-    "Ordo Die nace como un producto digital independiente dentro de nuestro ecosistema: no es un accesorio, sino un instrumento práctico para trasladar el calendario litúrgico, los santos y el orden cristiano a la vida cotidiana del hogar.",
+    "Un instrumento práctico para llevar el ritmo de la Iglesia, las fiestas y el orden espiritual a la vida cotidiana del hogar.",
   // [PENDIENTE: /ordo-die · documentar las funcionalidades reales exactas según lo que hace la aplicación]
   funcionalidadesPendiente:
     "[PENDIENTE: /ordo-die · listar las funcionalidades concretas de Ordo Die según lo que realmente hace la aplicación]",

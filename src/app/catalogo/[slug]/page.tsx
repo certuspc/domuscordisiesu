@@ -23,7 +23,7 @@ import {
 } from "@/data/catalogo";
 import { getObra } from "@/data/obras";
 import { ORGANIZATION_ID, WEBSITE_ID } from "@/data/organizacion";
-import { getCategoria, getEtapa, getSubcategoria } from "@/data/taxonomia";
+import { getCategoria, getSubcategoria } from "@/data/taxonomia";
 import {
   createBreadcrumb,
   createOffer,
@@ -80,7 +80,6 @@ export default async function ProductoCatalogoPage(
   const categoriasSecundarias = producto.categoriasSecundarias
     .map((c) => getCategoria(c))
     .filter((c) => c !== undefined);
-  const etapa = getEtapa(producto.etapa);
   const obra = getObra(getObraIdProducto(producto));
   const path = urlProducto(producto);
   const url = absoluteUrl(path);
@@ -137,10 +136,10 @@ export default async function ProductoCatalogoPage(
             createBreadcrumb(
               [
                 { name: "Inicio", url: absoluteUrl("/") },
-                { name: "Biblioteca", url: absoluteUrl("/biblioteca") },
+                { name: "Contenidos", url: absoluteUrl("/contenidos") },
                 {
                   name: categoria.nombre,
-                  url: absoluteUrl(`/biblioteca/${categoria.slug}`),
+                  url: absoluteUrl(`/contenidos/${categoria.slug}`),
                 },
                 { name: producto.titulo, url },
               ],
@@ -160,73 +159,70 @@ export default async function ProductoCatalogoPage(
         }}
       />
 
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 md:py-24">
         <Breadcrumbs
           items={[
             { nombre: "Inicio", href: "/" },
-            { nombre: "Biblioteca", href: "/biblioteca" },
+            { nombre: "Contenidos", href: "/contenidos" },
             {
               nombre: categoria.nombre,
-              href: `/biblioteca/${categoria.slug}`,
+              href: `/contenidos/${categoria.slug}`,
             },
             { nombre: producto.titulo, href: path },
           ]}
         />
 
-        <div className="mt-12 grid md:grid-cols-2 gap-16 items-start">
-          {producto.portada ? (
-            <figure className="marco-obra">
-              <Image
-                src={producto.portada.src}
-                alt={producto.portada.alt}
-                width={producto.portada.ancho}
-                height={producto.portada.alto}
+        <div className="mt-10 grid md:grid-cols-2 gap-10 md:gap-16 items-start">
+          <div className="min-w-0">
+            {producto.portada ? (
+              <figure className="marco-obra">
+                <Image
+                  src={producto.portada.src}
+                  alt={producto.portada.alt}
+                  width={producto.portada.ancho}
+                  height={producto.portada.alto}
+                  priority
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="w-full h-auto border border-gold/40"
+                />
+              </figure>
+            ) : (
+              <ObraFigura
+                id={obra.id}
                 priority
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="w-full h-auto border border-gold/40"
               />
-            </figure>
-          ) : (
-            <ObraFigura
-              id={obra.id}
-              priority
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          )}
+            )}
+          </div>
 
-          <div>
+          <div className="min-w-0">
             <p className="eyebrow text-gold-text">
-              {ETIQUETA_TIPO_PRODUCTO[producto.tipo]} · Etapa {etapa.orden}:{" "}
-              {etapa.nombre}
+              {ETIQUETA_TIPO_PRODUCTO[producto.tipo]} · {categoria.nombre}
             </p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Categoría:{" "}
-              <Link
-                href={`/biblioteca/${categoria.slug}`}
-                className="text-foreground underline-offset-4 hover:underline"
-              >
-                {categoria.nombre}
-              </Link>
-              {subcategoria ? ` · ${subcategoria.nombre}` : ""}
-              {categoriasSecundarias.length > 0 && (
-                <>
-                  {" · También en: "}
-                  {categoriasSecundarias.map((c, i) => (
-                    <span key={c.slug}>
-                      {i > 0 && ", "}
-                      <Link
-                        href={`/biblioteca/${c.slug}`}
-                        className="underline-offset-4 hover:underline"
-                      >
-                        {c.nombre}
-                      </Link>
-                    </span>
-                  ))}
-                </>
-              )}
-            </p>
+            {(subcategoria || categoriasSecundarias.length > 0) && (
+              <p className="mt-2 text-sm text-muted-foreground">
+                {subcategoria ? subcategoria.nombre : ""}
+                {subcategoria && categoriasSecundarias.length > 0 ? " · " : ""}
+                {categoriasSecundarias.length > 0 && (
+                  <>
+                    También en{" "}
+                    {categoriasSecundarias.map((c, i) => (
+                      <span key={c.slug}>
+                        {i > 0 && ", "}
+                        <Link
+                          href={`/contenidos/${c.slug}`}
+                          className="underline-offset-4 hover:underline"
+                        >
+                          {c.nombre}
+                        </Link>
+                      </span>
+                    ))}
+                  </>
+                )}
+              </p>
+            )}
 
-            <h1 className="mt-4 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
+            <h1 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
               <PendienteTexto>{producto.titulo}</PendienteTexto>
             </h1>
 
@@ -248,29 +244,24 @@ export default async function ProductoCatalogoPage(
                       {formatearPrecio(precioSinDto)}
                     </span>
                     <span className="border border-gold/60 bg-parchment px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-primary">
-                      Ahorrás {producto.descuentoPct}% (
-                      {formatearPrecio({
-                        monto: precioSinDto.monto - precio.monto,
-                        moneda: precio.moneda,
-                      })}
-                      )
+                      Ahorrás {producto.descuentoPct}%
                     </span>
                   </>
                 )}
             </div>
 
-            <p className="mt-4 text-xl text-muted-foreground">
+            <p className="mt-4 text-lg sm:text-xl text-muted-foreground">
               <PendienteTexto>{producto.subtitulo}</PendienteTexto>
             </p>
-            <p className="mt-6 text-lg leading-relaxed text-foreground">
+            <p className="mt-5 text-base sm:text-lg leading-relaxed text-foreground">
               <PendienteTexto>{producto.descripcion}</PendienteTexto>
             </p>
 
-            <p className="mt-6 eyebrow text-muted-foreground">
+            <p className="mt-5 eyebrow text-muted-foreground">
               Formato PDF digital
               {totalPaginas ? ` · ${totalPaginas} páginas` : ""}
               {producto.tipo !== "recurso"
-                ? ` · ${recursosIncluidos.length} recursos incluidos`
+                ? ` · ${recursosIncluidos.length} materiales incluidos`
                 : ""}
             </p>
 
@@ -280,12 +271,11 @@ export default async function ProductoCatalogoPage(
           </div>
         </div>
 
-        {/* Qué incluye (composición sin duplicación) */}
+        {/* Kits incluidos en una colección */}
         {producto.tipo === "coleccion" && kitsIncluidos.length > 0 && (
-          <section className="mt-20 border-t border-border pt-16">
-            <p className="eyebrow text-gold-text">Composición de la colección</p>
-            <h2 className="mt-3 font-display font-semibold text-primary text-3xl md:text-4xl">
-              Kits incluidos (10% de ahorro adicional)
+          <section className="mt-16 border-t border-border pt-12">
+            <h2 className="font-display font-semibold text-primary text-3xl">
+              Kits incluidos en esta colección
             </h2>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               {kitsIncluidos.map((kit) => {
@@ -297,7 +287,7 @@ export default async function ProductoCatalogoPage(
                     className="border border-border bg-parchment p-6 hover:border-primary transition-colors"
                   >
                     <p className="eyebrow text-gold-text">
-                      {kit.recursoIds.length} recursos ·{" "}
+                      {kit.recursoIds.length} materiales ·{" "}
                       {precioKit ? formatearPrecio(precioKit) : ""}
                     </p>
                     <h3 className="mt-2 font-display text-2xl font-semibold text-primary">
@@ -313,18 +303,12 @@ export default async function ProductoCatalogoPage(
           </section>
         )}
 
+        {/* Materiales incluidos en kit/colección */}
         {recursosIncluidos.length > 1 && (
-          <section className="mt-16 border-t border-border pt-12">
-            <p className="eyebrow text-gold-text">
-              Recursos originales sin duplicación
-            </p>
-            <h2 className="mt-3 font-display font-semibold text-primary text-3xl md:text-4xl">
-              Piezas incluidas ({recursosIncluidos.length})
+          <section className="mt-14 border-t border-border pt-12">
+            <h2 className="font-display font-semibold text-primary text-3xl">
+              Materiales incluidos ({recursosIncluidos.length})
             </h2>
-            <p className="mt-3 max-w-2xl text-base text-muted-foreground">
-              Cada pieza también puede adquirirse de forma individual a US$ 9 o
-              en sus sub-kits correspondientes.
-            </p>
             <ol className="mt-8 grid gap-4 md:grid-cols-2">
               {recursosIncluidos.map((rec, i) => (
                 <li
@@ -334,7 +318,7 @@ export default async function ProductoCatalogoPage(
                   <span className="font-display text-lg text-gold-text">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <Link
                       href={`/catalogo/${rec.id}`}
                       className="font-display text-xl font-semibold text-primary hover:underline underline-offset-4"
@@ -352,20 +336,20 @@ export default async function ProductoCatalogoPage(
         )}
 
         {/* Índice */}
-        <section className="mt-16 border-t border-border pt-12">
-          <h2 className="font-display font-semibold text-primary text-3xl md:text-4xl">
+        <section className="mt-14 border-t border-border pt-12">
+          <h2 className="font-display font-semibold text-primary text-3xl">
             Qué contiene
           </h2>
-          <ol className="mt-8 max-w-2xl">
+          <ol className="mt-6 max-w-2xl">
             {producto.indice.map((item, i) => (
               <li
                 key={`${i}-${item}`}
-                className="flex items-baseline gap-6 border-b border-border py-5 last:border-b-0"
+                className="flex items-baseline gap-5 border-b border-border py-4 last:border-b-0"
               >
                 <span className="font-display text-xl text-gold-text">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-2xl text-foreground">
+                <span className="font-display text-xl sm:text-2xl text-foreground">
                   <PendienteTexto>{item}</PendienteTexto>
                 </span>
               </li>
@@ -374,8 +358,8 @@ export default async function ProductoCatalogoPage(
         </section>
 
         {/* Para quién */}
-        <section className="mt-16 border-t border-border pt-12">
-          <h2 className="font-display font-semibold text-primary text-3xl md:text-4xl">
+        <section className="mt-14 border-t border-border pt-12">
+          <h2 className="font-display font-semibold text-primary text-3xl">
             Para quién es
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -383,39 +367,41 @@ export default async function ProductoCatalogoPage(
           </p>
         </section>
 
-        {/* Incluido en kits / colecciones (upsell natural) */}
+        {/* También disponible dentro de */}
         {contenedores.length > 0 && (
-          <section className="mt-16 border-t border-border pt-12">
-            <p className="eyebrow text-gold-text">Ahorrá con un paquete</p>
-            <h2 className="mt-3 font-display font-semibold text-primary text-3xl md:text-4xl">
+          <section className="mt-14 border-t border-border pt-12">
+            <h2 className="font-display font-semibold text-primary text-3xl">
               También incluido en
             </h2>
-            <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {contenedores.slice(0, 3).map((c) => (
-                <ProductoCard key={c.slug} producto={c} />
+                <ProductoCard key={c.slug} producto={c} mostrarComprar />
               ))}
             </div>
           </section>
         )}
 
-        {/* Siguiente paso en el camino */}
+        {/* Te puede interesar */}
         {siguientesPasos.length > 0 && (
-          <section className="mt-16 border-t border-border pt-12">
-            <p className="eyebrow text-gold-text">Continuá tu formación</p>
-            <h2 className="mt-3 font-display font-semibold text-primary text-3xl md:text-4xl">
-              Siguiente paso recomendado
+          <section className="mt-14 border-t border-border pt-12">
+            <h2 className="font-display font-semibold text-primary text-3xl">
+              Te puede interesar
             </h2>
-            <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {siguientesPasos.map((sig) => (
-                <ProductoCard key={sig.slug} producto={sig} />
+                <ProductoCard
+                  key={sig.slug}
+                  producto={sig}
+                  mostrarComprar={!sig.gratuito}
+                />
               ))}
             </div>
           </section>
         )}
 
-        <div className="mt-16 flex flex-wrap gap-8">
+        <div className="mt-14 flex flex-wrap gap-8">
           <Link
-            href={`/biblioteca/${categoria.slug}`}
+            href={`/contenidos/${categoria.slug}`}
             className="eyebrow text-primary hover:underline underline-offset-4"
           >
             ← Ver {categoria.nombre}

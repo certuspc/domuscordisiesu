@@ -15,5 +15,5 @@ export default async function LegacyTematicaRedirectPage(
   const { tematica } = await props.params;
   const destino = LEGACY_TEMATICA_A_CATEGORIA[tematica];
   if (!destino) notFound();
-  permanentRedirect(`/biblioteca/${destino}`);
+  permanentRedirect(`/contenidos/${destino}`);
 }

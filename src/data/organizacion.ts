@@ -18,9 +18,9 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const IDENTIDAD = {
   principio: "Lo bueno, lo bello y lo verdadero",
   proposito:
-    "Domus Cordis Iesu no es simplemente una tienda de materiales: es una plataforma de formación integral para familias —con biblioteca, academia, herramientas digitales y acompañamiento personalizado— inspirada en la tradición de la Iglesia y en la educación clásica.",
+    "Domus Cordis Iesu es un espacio de formación integral para las familias —con contenidos descargables, tienda, libros, academia, herramientas digitales y acompañamiento— inspirado en la tradición de la Iglesia y en la educación clásica.",
   doctrina:
-    "Nuestra identidad doctrinal se fundamenta en la Sagrada Escritura, la Tradición y el Magisterio de la Iglesia, con especial atención al Catecismo de San Pío X y a los Padres y Doctores de la Iglesia.",
+    "Nuestra identidad se fundamenta en la Sagrada Escritura, la Tradición y el Magisterio de la Iglesia, con especial atención al Catecismo de San Pío X y a los Padres y Doctores de la Iglesia.",
   filosofia:
-    "Nos apoyamos en el realismo filosófico y la psicología tomista, orientados a formar personas plenas que buscan la verdad y aman el bien, frente al naturalismo, el existencialismo, el racionalismo y el progresismo de la pedagogía moderna.",
+    "Nos apoyamos en el realismo filosófico y la psicología tomista para formar personas plenas que buscan la verdad y aman el bien.",
 } as const;

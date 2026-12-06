@@ -19,14 +19,14 @@ export function BloquePago({ producto }: { producto: ProductoCatalogo }) {
       return (
         <div>
           <Button asChild className="eyebrow h-auto rounded-none px-10 py-5">
-            <Link href="/material-gratuito#recibir">Recibir el material</Link>
+            <Link href="/material-gratuito#recibir">Descargar</Link>
           </Button>
         </div>
       );
     }
 
     const waGratis = whatsappHref(
-      `Hola, quiero recibir el recurso gratuito «${producto.titulo}».`
+      `Hola, quiero descargar el recurso gratuito «${producto.titulo}».`
     );
 
     return (
@@ -34,23 +34,20 @@ export function BloquePago({ producto }: { producto: ProductoCatalogo }) {
         {producto.archivo ? (
           <Button asChild className="eyebrow h-auto rounded-none px-10 py-5">
             <a href={producto.archivo} download>
-              Descargar PDF gratuito
+              Descargar
             </a>
           </Button>
         ) : waGratis ? (
           <Button asChild className="eyebrow h-auto rounded-none px-10 py-5">
             <a href={waGratis} target="_blank" rel="noopener noreferrer">
-              Solicitar recurso gratuito por WhatsApp
+              Descargar por WhatsApp
             </a>
           </Button>
         ) : (
           <Button disabled className="eyebrow h-auto rounded-none px-10 py-5">
-            Recurso gratuito próximamente
+            Descargar
           </Button>
         )}
-        <p className="mt-3 text-sm text-muted-foreground">
-          Recurso de acceso gratuito para acompañar los primeros pasos de tu familia.
-        </p>
       </div>
     );
   }
@@ -58,7 +55,7 @@ export function BloquePago({ producto }: { producto: ProductoCatalogo }) {
   const tieneLinkMp =
     Boolean(producto.linkPago) && !esPendiente(producto.linkPago);
   const waHref = whatsappHref(
-    `Hola, quiero adquirir «${producto.titulo}» (${precioTexto}).`
+    `Hola, quiero comprar «${producto.titulo}» (${precioTexto}).`
   );
 
   return (
@@ -71,18 +68,18 @@ export function BloquePago({ producto }: { producto: ProductoCatalogo }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Pagar con Mercado Pago
+              Comprar
             </a>
           </Button>
         ) : waHref ? (
           <Button asChild className="eyebrow h-auto rounded-none px-10 py-5">
             <a href={waHref} target="_blank" rel="noopener noreferrer">
-              Adquirir por WhatsApp
+              Comprar
             </a>
           </Button>
         ) : (
           <Button disabled className="eyebrow h-auto rounded-none px-10 py-5">
-            Pagar con Mercado Pago
+            Comprar
           </Button>
         )}
 
@@ -111,7 +108,7 @@ export function BloquePago({ producto }: { producto: ProductoCatalogo }) {
             className="mt-3 h-44 w-44 border border-border bg-background object-contain p-2"
           />
           <p className="mt-2 text-xs text-muted-foreground">
-            Escaneá con la app de Mercado Pago para abonar {precioTexto}.
+            Escaneá con Mercado Pago para abonar {precioTexto}.
           </p>
         </div>
       )}
@@ -123,9 +120,7 @@ export function BloquePago({ producto }: { producto: ProductoCatalogo }) {
       )}
 
       <p className="mt-4 text-sm text-muted-foreground">
-        {tieneLinkMp
-          ? "Después del pago te enviamos el material por correo electrónico o WhatsApp."
-          : "Podés abonar por Link o QR de Mercado Pago coordinándolo directo por WhatsApp. Después del pago te enviamos el material por correo electrónico."}
+        Pagás con Mercado Pago y recibís el material digital por correo electrónico.
       </p>
     </div>
   );

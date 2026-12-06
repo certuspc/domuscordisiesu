@@ -108,9 +108,9 @@ export default async function ColeccionDetallePage(
         }}
       />
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-[1.2fr_1fr] gap-12 items-center">
-          <div>
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 grid md:grid-cols-[1.2fr_1fr] gap-12 items-center">
+          <div className="min-w-0">
             <Breadcrumbs
               items={[
                 { nombre: "Inicio", href: "/" },
@@ -122,7 +122,7 @@ export default async function ColeccionDetallePage(
             <h1 className="mt-4 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
               {coleccion.titulo}
             </h1>
-            <p className="mt-6 text-xl italic text-foreground">
+            <p className="mt-5 text-xl italic text-foreground">
               {coleccion.bajada}
             </p>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
@@ -137,27 +137,31 @@ export default async function ColeccionDetallePage(
         </div>
       </section>
 
-      <section className="border-t border-border bg-parchment py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold-text">Biblioteca y Tienda</p>
-          <h2 className="mt-4 font-display font-semibold text-primary text-4xl md:text-5xl">
-            Materiales y kits de esta colección
+      <section className="border-t border-border bg-parchment py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <p className="eyebrow text-gold-text">Contenidos y Tienda</p>
+          <h2 className="mt-3 font-display font-semibold text-primary text-3xl md:text-4xl">
+            Materiales y kits incluidos
           </h2>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {productos.map((producto) => (
-              <ProductoCard key={producto.slug} producto={producto} />
+              <ProductoCard
+                key={producto.slug}
+                producto={producto}
+                mostrarComprar={!producto.gratuito}
+              />
             ))}
           </div>
         </div>
       </section>
 
       {(cursos.length > 0 || planes.length > 0) && (
-        <section className="border-t border-border py-20 md:py-24">
-          <div className="mx-auto max-w-6xl px-6 grid gap-12 md:grid-cols-2">
+        <section className="border-t border-border py-16 md:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 grid gap-10 md:grid-cols-2">
             {cursos.length > 0 && (
               <div>
-                <p className="eyebrow text-gold-text">Academia relacionada</p>
-                <div className="mt-6 space-y-6">
+                <p className="eyebrow text-gold-text">Academia</p>
+                <div className="mt-4 space-y-4">
                   {cursos.map((c) => (
                     <div
                       key={c.slug}
@@ -181,13 +185,11 @@ export default async function ColeccionDetallePage(
                 </div>
               </div>
             )}
-            <div className="space-y-6">
+            <div className="space-y-4">
               {planes.length > 0 && (
                 <div>
-                  <p className="eyebrow text-gold-text">
-                    Acompañamiento personalizado
-                  </p>
-                  <div className="mt-6 space-y-4">
+                  <p className="eyebrow text-gold-text">Acompañamiento</p>
+                  <div className="mt-4 space-y-4">
                     {planes.map((pl) => (
                       <div
                         key={pl.slug}
@@ -203,7 +205,7 @@ export default async function ColeccionDetallePage(
                           href="/acompanamiento"
                           className="mt-4 inline-block eyebrow text-primary hover:underline underline-offset-4"
                         >
-                          Solicitar propuesta →
+                          Solicitar acompañamiento →
                         </Link>
                       </div>
                     ))}
@@ -211,7 +213,7 @@ export default async function ColeccionDetallePage(
                 </div>
               )}
               <div className="border border-gold/50 bg-parchment p-6">
-                <p className="eyebrow text-gold-text">Tecnología · Ordo Die</p>
+                <p className="eyebrow text-gold-text">Ordo Die</p>
                 <p className="mt-2 text-base text-foreground">
                   {coleccion.conexionOrdoDie}
                 </p>

@@ -3,17 +3,18 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProductoCard } from "@/components/producto-card";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BlurFade } from "@/components/ui/blur-fade";
+import { TiendaEcommerce } from "@/components/tienda-ecommerce";
 import { Button } from "@/components/ui/button";
 import {
   ACOMPANAMIENTO_INTRO,
   PLANES_ACOMPANAMIENTO,
 } from "@/data/acompanamiento";
 import {
-  PRECIO_RECURSO_USD,
   PRODUCTOS_CATALOGO,
+  getProducto,
   urlProducto,
 } from "@/data/catalogo";
+import { COLECCIONES_TEMATICAS } from "@/data/colecciones";
 import { WEBSITE_ID } from "@/data/organizacion";
 import {
   createBreadcrumb,
@@ -21,10 +22,13 @@ import {
   createItemList,
 } from "@/lib/schema-builder";
 import { absoluteUrl, openGraphMetadata } from "@/lib/site";
+import { getTemporadaActual } from "@/lib/temporada";
+
+export const dynamic = "force-dynamic";
 
 const TITLE = "Tienda";
 const DESC =
-  "Tienda de Domus Cordis Iesu: todos los productos de pago unificados — colecciones de kits, kits temáticos, recursos individuales (US$ 9) y acompañamiento personalizado.";
+  "Tienda digital de Domus Cordis Iesu: materiales descargables, kits con descuento, colecciones de temporada y acompañamiento remoto a medida.";
 const PATH = "/tienda";
 const URL_PAGINA = absoluteUrl(PATH);
 
@@ -41,10 +45,14 @@ export const metadata: Metadata = {
 };
 
 export default function TiendaPage() {
+  const temporada = getTemporadaActual();
   const dePago = PRODUCTOS_CATALOGO.filter((p) => !p.gratuito);
-  const colecciones = dePago.filter((p) => p.tipo === "coleccion");
-  const kits = dePago.filter((p) => p.tipo === "kit");
-  const individuales = dePago.filter((p) => p.tipo === "recurso");
+  const productosTemporada = temporada.productoSlugs
+    .map((s) => getProducto(s))
+    .filter((p): p is NonNullable<typeof p> => p !== undefined && !p.gratuito);
+  const masComprados = dePago.filter((p) => p.masComprado);
+  const masBuscados = dePago.filter((p) => p.masBuscado);
+  const coleccionesActivas = COLECCIONES_TEMATICAS.filter((c) => c.disponible);
 
   return (
     <>
@@ -64,7 +72,7 @@ export default function TiendaPage() {
             createBreadcrumb(
               [
                 { name: "Inicio", url: absoluteUrl("/") },
-                { name: TITLE, url: URL_PAGINA },
+                { name: "Tienda", url: URL_PAGINA },
               ],
               `${URL_PAGINA}#breadcrumb`
             ),
@@ -81,112 +89,163 @@ export default function TiendaPage() {
         }}
       />
 
-      {/* Encabezado */}
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
+      {/* Encabezado e-commerce */}
+      <section className="py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Breadcrumbs
             items={[
               { nombre: "Inicio", href: "/" },
               { nombre: "Tienda", href: PATH },
             ]}
           />
-          <p className="mt-8 eyebrow text-gold-text">
-            Todos los productos de pago
-          </p>
-          <h1 className="mt-4 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
-            Tienda Domus Cordis Iesu
+          <h1 className="mt-6 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
+            Tienda digital
           </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            Adquirí los recursos individuales que necesites (US${" "}
-            {PRECIO_RECURSO_USD} cada uno), kits completos con{" "}
-            <strong>15% a 20% de descuento</strong> o colecciones de kits con{" "}
-            <strong>10% de ahorro adicional</strong>. Podés abonar con Link o QR
-            de Mercado Pago y coordinar por WhatsApp.
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+            Recursos descargables, kits con descuento y colecciones para vivir
+            en familia.
           </p>
         </div>
       </section>
 
-      {/* Colecciones de kits */}
-      <section className="border-t border-border bg-parchment py-20 md:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold-text">10% adicional sobre kits</p>
-          <h2 className="mt-3 font-display font-semibold text-primary text-4xl md:text-5xl">
-            Colecciones completas ({colecciones.length})
-          </h2>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {colecciones.map((producto, i) => (
-              <BlurFade
+      {/* Bloque dinámico de temporada (ej. La Navidad ya llegó) */}
+      <section className="border-t border-border bg-parchment py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-gold-text">{temporada.etiqueta}</p>
+              <h2 className="mt-2 font-display font-semibold text-primary text-3xl md:text-4xl">
+                {temporada.titulo}
+              </h2>
+              <p className="mt-2 max-w-2xl text-base text-muted-foreground">
+                {temporada.bajada}
+              </p>
+            </div>
+            <Button
+              asChild
+              variant="outline"
+              className="eyebrow h-auto rounded-none px-6 py-3"
+            >
+              <Link href={`/colecciones/${temporada.coleccionSlug}`}>
+                {temporada.ctaTexto}
+              </Link>
+            </Button>
+          </div>
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {productosTemporada.map((producto) => (
+              <ProductoCard
                 key={producto.slug}
-                inView
-                direction="up"
-                offset={12}
-                duration={0.6}
-                blur="4px"
-                delay={0.08 * i}
+                producto={producto}
+                mostrarComprar
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Los más comprados */}
+      {masComprados.length > 0 && (
+        <section className="border-t border-border py-14 md:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <p className="eyebrow text-gold-text">Elegidos por las familias</p>
+            <h2 className="mt-2 font-display font-semibold text-primary text-3xl md:text-4xl">
+              Los más comprados
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {masComprados.map((producto) => (
+                <ProductoCard
+                  key={producto.slug}
+                  producto={producto}
+                  mostrarComprar
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Los más buscados */}
+      {masBuscados.length > 0 && (
+        <section className="border-t border-border bg-parchment py-14 md:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <p className="eyebrow text-gold-text">Tendencias del mes</p>
+            <h2 className="mt-2 font-display font-semibold text-primary text-3xl md:text-4xl">
+              Los más buscados
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {masBuscados.map((producto) => (
+                <ProductoCard
+                  key={producto.slug}
+                  producto={producto}
+                  mostrarComprar
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Colecciones por temática */}
+      <section className="border-t border-border py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-gold-text">Colecciones por temática</p>
+              <h2 className="mt-2 font-display font-semibold text-primary text-3xl md:text-4xl">
+                Explorá por colección
+              </h2>
+            </div>
+            <Link
+              href="/colecciones"
+              className="eyebrow text-primary hover:underline underline-offset-4"
+            >
+              Ver todas →
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {coleccionesActivas.map((col) => (
+              <Link
+                key={col.slug}
+                href={`/colecciones/${col.slug}`}
+                className="border border-border bg-parchment p-5 hover:border-primary transition-colors"
               >
-                <ProductoCard producto={producto} />
-              </BlurFade>
+                <p className="eyebrow text-gold-text">{col.temporada}</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-primary">
+                  {col.titulo}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {col.bajada}
+                </p>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Kits */}
-      <section className="border-t border-border py-20 md:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold-text">
-            15% a 20% de descuento sobre recursos sueltos
-          </p>
-          <h2 className="mt-3 font-display font-semibold text-primary text-4xl md:text-5xl">
-            Kits temáticos y de Navidad ({kits.length})
+      {/* Catálogo interactivo completo */}
+      <section className="border-t border-border bg-parchment py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <p className="eyebrow text-gold-text">Catálogo digital</p>
+          <h2 className="mt-2 mb-8 font-display font-semibold text-primary text-3xl md:text-4xl">
+            Todos los productos
           </h2>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {kits.map((producto, i) => (
-              <BlurFade
-                key={producto.slug}
-                inView
-                direction="up"
-                offset={12}
-                duration={0.6}
-                blur="4px"
-                delay={0.05 * Math.min(i, 6)}
-              >
-                <ProductoCard producto={producto} />
-              </BlurFade>
-            ))}
-          </div>
+          <TiendaEcommerce productos={dePago} />
         </div>
       </section>
 
-      {/* Recursos individuales */}
-      <section className="border-t border-border bg-parchment py-20 md:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold-text">
-            US$ {PRECIO_RECURSO_USD} cada pieza
-          </p>
-          <h2 className="mt-3 font-display font-semibold text-primary text-4xl md:text-5xl">
-            Recursos individuales ({individuales.length})
-          </h2>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {individuales.map((producto) => (
-              <ProductoCard key={producto.slug} producto={producto} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Acompañamiento personalizado */}
-      <section className="border-t border-border py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow text-gold-text">Servicios personalizados 1 a 1</p>
-          <h2 className="mt-4 font-display font-semibold text-primary text-4xl md:text-5xl">
+      {/* Acompañamiento remoto a medida */}
+      <section className="border-t border-border py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <p className="eyebrow text-gold-text">Remoto a medida</p>
+          <h2 className="mt-2 font-display font-semibold text-primary text-3xl md:text-4xl">
             {ACOMPANAMIENTO_INTRO.titulo}
           </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-2xl text-base text-muted-foreground">
             {ACOMPANAMIENTO_INTRO.bajada}
           </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {PLANES_ACOMPANAMIENTO.slice(0, 6).map((plan) => (
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {PLANES_ACOMPANAMIENTO.slice(0, 3).map((plan) => (
               <article
                 key={plan.slug}
                 className="border border-border bg-parchment p-6"
@@ -195,15 +254,15 @@ export default function TiendaPage() {
                 <h3 className="mt-2 font-display text-2xl font-semibold text-primary">
                   {plan.titulo}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm text-muted-foreground">
                   {plan.descripcion}
                 </p>
               </article>
             ))}
           </div>
-          <div className="mt-12">
-            <Button asChild className="eyebrow h-auto rounded-none px-10 py-5">
-              <Link href="/acompanamiento">Solicitar acompañamiento 1 a 1</Link>
+          <div className="mt-8">
+            <Button asChild className="eyebrow h-auto rounded-none px-9 py-4">
+              <Link href="/acompanamiento">Solicitar acompañamiento</Link>
             </Button>
           </div>
         </div>

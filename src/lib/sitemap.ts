@@ -1,3 +1,4 @@
+import { ARTICULOS_BLOG } from "@/data/blog";
 import { PRODUCTOS_CATALOGO, urlProducto } from "@/data/catalogo";
 import { COLECCIONES_TEMATICAS } from "@/data/colecciones";
 import { CATEGORIAS } from "@/data/taxonomia";
@@ -33,12 +34,22 @@ export function getEntradas(categoria: SitemapCategoria): SitemapEntrada[] {
       return [
         { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1.0 },
         {
-          url: absoluteUrl("/biblioteca"),
+          url: absoluteUrl("/contenidos"),
+          changeFrequency: "weekly",
+          priority: 0.9,
+        },
+        {
+          url: absoluteUrl("/tienda"),
           changeFrequency: "weekly",
           priority: 0.9,
         },
         {
           url: absoluteUrl("/colecciones"),
+          changeFrequency: "weekly",
+          priority: 0.8,
+        },
+        {
+          url: absoluteUrl("/libros"),
           changeFrequency: "weekly",
           priority: 0.8,
         },
@@ -58,10 +69,15 @@ export function getEntradas(categoria: SitemapCategoria): SitemapEntrada[] {
           priority: 0.8,
         },
         {
-          url: absoluteUrl("/tienda"),
+          url: absoluteUrl("/blog"),
           changeFrequency: "weekly",
-          priority: 0.9,
+          priority: 0.8,
         },
+        ...ARTICULOS_BLOG.map((a) => ({
+          url: absoluteUrl(`/blog/${a.slug}`),
+          changeFrequency: "weekly" as const,
+          priority: 0.7,
+        })),
         {
           url: absoluteUrl("/material-gratuito"),
           changeFrequency: "weekly",
@@ -85,7 +101,7 @@ export function getEntradas(categoria: SitemapCategoria): SitemapEntrada[] {
       ];
     case "categorias":
       return CATEGORIAS.map((cat) => ({
-        url: absoluteUrl(`/biblioteca/${cat.slug}`),
+        url: absoluteUrl(`/contenidos/${cat.slug}`),
         changeFrequency: "weekly",
         priority: 0.8,
       }));

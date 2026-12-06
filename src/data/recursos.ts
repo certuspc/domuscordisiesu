@@ -156,7 +156,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "que-es-la-educacion-clasica",
     titulo: "Qué es la educación clásica y cómo formó civilizaciones",
-    subtitulo: "Introducción integral para padres y educadores (enfoque no-curricular).",
+    subtitulo: "Introducción integral para padres y educadores.",
     descripcion:
       "Una guía para descubrir qué entendían los antiguos y la tradición cristiana por educación: no un listado de materias modernas, sino la formación de las potencias del alma en lo bueno, lo bello y lo verdadero.",
     categoria: "educacion-clasica",
@@ -610,7 +610,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-calendario-adviento",
     titulo: "Calendario y actividades de Adviento",
-    subtitulo: "Pieza del Kit de Navidad · Preparar el corazón día a día.",
+    subtitulo: "Calendario diario para preparar el corazón en familia.",
     descripcion:
       "Calendario imprimible con propósitos diarios, pequeñas renuncias, oraciones y gestos de caridad para vivir las cuatro semanas de Adviento con sentido sobrenatural.",
     categoria: "liturgia-y-calendario",
@@ -633,7 +633,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-corona-adviento",
     titulo: "Corona de Adviento: guía y oraciones semanales",
-    subtitulo: "Pieza del Kit de Navidad · Liturgia doméstica de cada domingo.",
+    subtitulo: "Guía y oraciones semanales para los cuatro domingos.",
     descripcion:
       "Manual práctico para armar la Corona de Adviento en familia y guía de lecturas, bendición y oraciones al encender cada vela.",
     categoria: "liturgia-y-calendario",
@@ -656,7 +656,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-actividades-diarias",
     titulo: "Actividades diarias de Adviento y Navidad",
-    subtitulo: "Pieza del Kit de Navidad · Dinámicas breves sin pantallas.",
+    subtitulo: "Dinámicas y lecturas breves sin pantallas para diciembre.",
     descripcion:
       "Propuestas cotidianas para compartir en familia durante diciembre: lecturas breves, gestos de servicio, preparación del pesebre y memoria de la historia sagrada.",
     categoria: "liturgia-y-calendario",
@@ -679,7 +679,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-dibujos-colorear",
     titulo: "Dibujos navideños tradicionales para colorear",
-    subtitulo: "Pieza del Kit de Navidad · Escenas sagradas y tradición.",
+    subtitulo: "Escenas sagradas del Nacimiento para colorear en casa.",
     descripcion:
       "Láminas para colorear centradas en la Anunciación, el Nacimiento, los pastores, los Reyes Magos y los ángeles.",
     categoria: "liturgia-y-calendario",
@@ -701,7 +701,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-villancicos",
     titulo: "Memorización de villancicos tradicionales",
-    subtitulo: "Pieza del Kit de Navidad · Cantos cristianos del Nacimiento.",
+    subtitulo: "Cantos cristianos tradicionales para memorizar junto al pesebre.",
     descripcion:
       "Cancionero familiar de villancicos católicos tradicionales con letras completas, notas de origen y propuesta para memorizarlos juntos junto al pesebre.",
     categoria: "lenguas-y-cultura-cristiana",
@@ -723,7 +723,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-actividades-artisticas",
     titulo: "Actividades artísticas de Navidad",
-    subtitulo: "Pieza del Kit de Navidad · Contemplar y crear lo bello.",
+    subtitulo: "Apreciación de arte sacro y expresión artística infantil.",
     descripcion:
       "Propuestas de apreciación de arte sacro navideño y creación artística infantil inspirada en grandes maestros cristianos.",
     categoria: "educacion-clasica",
@@ -745,7 +745,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-manualidades",
     titulo: "Manualidades navideñas para hacer en familia",
-    subtitulo: "Pieza del Kit de Navidad · Trabajo manual y creatividad sin pantallas.",
+    subtitulo: "Proyectos recortables y manuales para hacer en familia.",
     descripcion:
       "Proyectos recortables y manuales pensados para hacer entre padres e hijos con materiales simples del hogar.",
     categoria: "liturgia-y-calendario",
@@ -767,8 +767,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-pesebres-armar",
     titulo: "Kit 3D - Pesebre Familiar: modelos para armar",
-    subtitulo:
-      "Pieza del Kit de Navidad · Figuras recortables, pesebre de mesa y pop-up 3D.",
+    subtitulo: "Figuras recortables, pesebre de mesa y pop-up 3D para armar.",
     descripcion:
       "Un material para vivir juntos la espera del Nacimiento de Jesús: papá, mamá y hermanos recortan, arman y decoran el hogar mientras acompañan a la Virgen María. Incluye figuras del pesebre, pesebre plegable y pesebre tridimensional pop-up.",
     categoria: "liturgia-y-calendario",
@@ -802,7 +801,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-postales",
     titulo: "Postales navideñas católicas para regalar",
-    subtitulo: "Pieza del Kit de Navidad · Recuperar el saludo cristiano escrito.",
+    subtitulo: "Tarjetas ilustradas para compartir la alegría cristiana.",
     descripcion:
       "Colección de postales imprimibles con motivos cristianos tradicionales para felicitar la Navidad a familiares, padrinos y amigos.",
     categoria: "liturgia-y-calendario",
@@ -824,7 +823,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-stickers",
     titulo: "Stickers y estampas navideñas cristianas",
-    subtitulo: "Pieza del Kit de Navidad · Lemas IHS, Christus natus est y Pax huic domui.",
+    subtitulo: "Sellos y estampas con lemas IHS, Christus natus est y Pax huic domui.",
     descripcion:
       "Planillas imprimibles para papel autoadhesivo o cartulina con sellos cristianos tradicionales para regalos, cuadernos y decoraciones.",
     categoria: "liturgia-y-calendario",
@@ -846,7 +845,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-decoraciones-hogar",
     titulo: "Decoraciones navideñas cristianas para el hogar",
-    subtitulo: "Pieza del Kit de Navidad · Ambientación sobria y tradicional.",
+    subtitulo: "Ambientación navideña sobria y tradicional para la casa.",
     descripcion:
       "Conjunto de piezas decorativas imprimibles para vestir la casa con símbolos verdaderamente navideños, lejos de la estética comercial.",
     categoria: "liturgia-y-calendario",
@@ -868,7 +867,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-centros-mesa",
     titulo: "Centros de mesa de Adviento y Navidad",
-    subtitulo: "Pieza del Kit de Navidad · La mesa familiar como altar cotidiano.",
+    subtitulo: "Detalles impresos para la mesa compartida de Adviento y Navidad.",
     descripcion:
       "Elementos imprimibles y sugerencias naturales para armar centros de mesa significativos durante Adviento, Nochebuena y la Octava de Navidad.",
     categoria: "liturgia-y-calendario",
@@ -890,7 +889,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-angeles",
     titulo: "Ángeles navideños para armar y decorar",
-    subtitulo: "Pieza del Kit de Navidad · Gloria in excelsis Deo.",
+    subtitulo: "Ángeles tridimensionales y colgantes para armar con niños.",
     descripcion:
       "Modelos de ángeles tridimensionales y colgantes para armar con niños, ideales para acompañar el pesebre, el árbol o el oratorio.",
     categoria: "liturgia-y-calendario",
@@ -912,7 +911,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-laminas-enmarcar",
     titulo: "Láminas navideñas sacras para enmarcar",
-    subtitulo: "Pieza del Kit de Navidad · Belleza clásica para las paredes del hogar.",
+    subtitulo: "Arte sacro y lemas tradicionales listos para enmarcar.",
     descripcion:
       "Láminas de alta resolución con estética clásica y tipografía tradicional listas para imprimir y enmarcar en el living, el comedor o el oratorio.",
     categoria: "liturgia-y-calendario",
@@ -934,7 +933,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-colgantes-puertas",
     titulo: "Colgantes navideños para puertas",
-    subtitulo: "Pieza del Kit de Navidad · Pax huic domui al entrar en casa.",
+    subtitulo: "Señales de bienvenida cristianas para las puertas del hogar.",
     descripcion:
       "Colgantes y señales de bienvenida cristianas para las puertas de la casa y de las habitaciones durante el tiempo navideño.",
     categoria: "liturgia-y-calendario",
@@ -956,7 +955,7 @@ export const RECURSOS_BASE: RecursoBase[] = [
   {
     id: "navidad-guirnaldas",
     titulo: "Guirnaldas navideñas del pesebre",
-    subtitulo: "Pieza del Kit de Navidad · Figuras y letras para colgar.",
+    subtitulo: "Figuras del pesebre y letras «Feliz Navidad» para colgar.",
     descripcion:
       "Guirnaldas temáticas con escenas del pesebre y letras «Feliz Navidad» para confeccionar en familia con hilo y cartulina.",
     categoria: "liturgia-y-calendario",
