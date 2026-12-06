@@ -30,6 +30,8 @@ export type ProductoCatalogo = {
   paraQuien: string;
   indice: string[];
   destacadoHome?: "recomendado" | "novedad" | "temporada";
+  masComprado?: boolean;
+  masBuscado?: boolean;
 };
 
 function productoDesdeRecurso(
@@ -101,9 +103,9 @@ const KITS_FORMATIVOS: ProductoCatalogo[] = [
     slug: "kit-cambio-de-mentalidad",
     tipo: "kit",
     titulo: "Kit Despertar educativo y hogar sin pantallas",
-    subtitulo: "Etapa 1 · 3 recursos para transformar la mirada sobre la educación.",
+    subtitulo: "3 guías esenciales para ordenar el hogar y repensar la educación.",
     descripcion:
-      "Reúne las tres guías fundamentales para desmontar las creencias limitantes de la pedagogía moderna, descubrir el realismo tomista y recuperar el orden del hogar sin pantallas.",
+      "Reúne tres guías clave para dejar atrás las pantallas, ordenar los hábitos diarios del hogar y descubrir un enfoque educativo centrado en la verdad y el bien.",
     etapa: "cambio-mentalidad",
     categoria: "familia-y-crianza",
     categoriasSecundarias: ["educacion-clasica"],
@@ -125,21 +127,22 @@ const KITS_FORMATIVOS: ProductoCatalogo[] = [
     portada: null,
     obraId: "sagrada-familia-pajarito",
     paraQuien:
-      "Para padres que recién comienzan a cuestionar la escuela actual o el uso de pantallas y buscan bases claras antes de dar el siguiente paso.",
+      "Para padres que buscan bases claras para organizar la casa sin pantallas y cambiar el enfoque educativo.",
     indice: [
       "Educar personas, no obreros",
       "Educar en la verdad y el bien: realismo tomista para padres",
       "El orden del hogar: hábitos, autoridad y vida sin pantallas",
     ],
     destacadoHome: "recomendado",
+    masBuscado: true,
   },
   {
     slug: "kit-fundamentos-educacion-clasica",
     tipo: "kit",
     titulo: "Kit Fundamentos de Educación Clásica para Padres",
-    subtitulo: "Etapa 2 · 5 recursos para comprender el Trivium, Quadrivium y las letras.",
+    subtitulo: "5 guías para comprender el Trivium, Quadrivium, lectura y literatura.",
     descripcion:
-      "Formación completa para adultos sobre qué es la educación clásica (sin ser un currículo escolar), cómo funcionan el Trivium y el Quadrivium, las primeras letras y el valor de la literatura.",
+      "Formación completa para padres y educadores sobre qué es la educación clásica, cómo funcionan el Trivium y el Quadrivium, las primeras letras y las grandes lecturas.",
     etapa: "educacion-clasica",
     categoria: "educacion-clasica",
     categoriasSecundarias: [],
@@ -172,12 +175,14 @@ const KITS_FORMATIVOS: ProductoCatalogo[] = [
       "Literatura, historia y geografía en la educación clásica",
     ],
     destacadoHome: "novedad",
+    masComprado: true,
+    masBuscado: true,
   },
   {
     slug: "coleccion-formacion-de-la-familia",
     tipo: "kit",
     titulo: "Kit Formación de la familia (6 fascículos)",
-    subtitulo: "Etapa 2 · Los 6 fascículos completos sobre familia, infancia y carácter.",
+    subtitulo: "Los 6 fascículos completos sobre familia, infancia y carácter.",
     descripcion:
       "Profundiza los seis grandes ejes introducidos en el cuadernillo gratuito El Corazón de Jesús, nuestro hogar: sentido de la vida, orden de los amores, infancia, carácter y los cuatro temperamentos.",
     etapa: "educacion-clasica",
@@ -205,6 +210,7 @@ const KITS_FORMATIVOS: ProductoCatalogo[] = [
     obraId: "sagrada-familia-pajarito",
     paraQuien:
       "Para matrimonios y padres que leyeron el cuadernillo gratuito y desean trabajar a fondo cada capítulo en el hogar.",
+    masComprado: true,
     indice: [
       "La vida y su verdadero sentido",
       "El orden de nuestros amores: el lugar de la familia",
@@ -218,7 +224,7 @@ const KITS_FORMATIVOS: ProductoCatalogo[] = [
     slug: "kit-fe-y-vida-espiritual",
     tipo: "kit",
     titulo: "Kit Fe Católica y Vida Espiritual en el Hogar",
-    subtitulo: "Etapa 3 · 6 recursos de catecismo, santos, latín, cantos y oración.",
+    subtitulo: "6 guías de catecismo, santos, latín, cantos y oración.",
     descripcion:
       "Reúne las herramientas esenciales para vivir la fe católica como alma de la educación familiar: Catecismo de San Pío X, discernimiento frente a errores modernos, santos, latín eclesiástico, himnos y oratorio doméstico.",
     etapa: "fe-espiritualidad",
@@ -259,6 +265,7 @@ const KITS_FORMATIVOS: ProductoCatalogo[] = [
       "El oratorio doméstico y la vida de oración familiar",
     ],
     destacadoHome: "novedad",
+    masBuscado: true,
   },
 ];
 
@@ -270,7 +277,7 @@ const KITS_NAVIDAD: ProductoCatalogo[] = [
     slug: "adviento-en-familia",
     tipo: "kit",
     titulo: "Adviento en familia",
-    subtitulo: "Sub-kit de Navidad · 3 recursos para vivir las cuatro semanas de espera.",
+    subtitulo: "Calendario, Corona de Adviento y actividades diarias en casa.",
     descripcion:
       "Incluye calendario diario de Adviento, guía y oraciones semanales para la Corona de Adviento y actividades familiares sin pantallas.",
     etapa: "cultura-hogar",
@@ -293,6 +300,7 @@ const KITS_NAVIDAD: ProductoCatalogo[] = [
     obraId: "anunciacion-fra-angelico",
     paraQuien:
       "Para familias que desean preparar el corazón de padres e hijos durante las cuatro semanas de Adviento.",
+    masBuscado: true,
     indice: [
       "Calendario y actividades de Adviento",
       "Corona de Adviento: guía y oraciones semanales",
@@ -303,7 +311,7 @@ const KITS_NAVIDAD: ProductoCatalogo[] = [
     slug: "pesebres-para-armar",
     tipo: "kit",
     titulo: "Pesebres para armar",
-    subtitulo: "Sub-kit de Navidad · 3 recursos recortables, ángeles y manualidades.",
+    subtitulo: "Kit 3D Pesebre Familiar, ángeles recortables y manualidades.",
     descripcion:
       "Paquete centrado en el armado familiar del pesebre: incluye el Kit 3D - Pesebre Familiar, los ángeles para armar y las manualidades navideñas.",
     etapa: "cultura-hogar",
@@ -331,6 +339,8 @@ const KITS_NAVIDAD: ProductoCatalogo[] = [
     obraId: "san-jose-carpintero",
     paraQuien:
       "Para familias con niños que quieren poner el pesebre en el centro del hogar armándolo juntos.",
+    masComprado: true,
+    masBuscado: true,
     indice: [
       "Kit 3D - Pesebre Familiar: modelos para armar",
       "Ángeles navideños para armar y decorar",
@@ -341,7 +351,7 @@ const KITS_NAVIDAD: ProductoCatalogo[] = [
     slug: "decoracion-navidena-hogar",
     tipo: "kit",
     titulo: "Decoración navideña para el hogar",
-    subtitulo: "Sub-kit de Navidad · 5 recursos de ambientación clásica y cristiana.",
+    subtitulo: "Decoraciones, centros de mesa, láminas, colgantes y guirnaldas.",
     descripcion:
       "Viste toda la casa con sentido cristiano: decoraciones para el hogar, centros de mesa, láminas para enmarcar, colgantes para puertas y guirnaldas del pesebre.",
     etapa: "cultura-hogar",
@@ -378,7 +388,7 @@ const KITS_NAVIDAD: ProductoCatalogo[] = [
     slug: "navidad-para-regalar",
     tipo: "kit",
     titulo: "Navidad para regalar",
-    subtitulo: "Sub-kit de Navidad · 3 recursos de postales, stickers y láminas.",
+    subtitulo: "Postales católicas, stickers y láminas listas para obsequiar.",
     descripcion:
       "Materiales cuidados para preparar obsequios y saludos cristianos para familiares, padrinos, abuelos y amigos.",
     etapa: "cultura-hogar",
@@ -411,7 +421,7 @@ const KITS_NAVIDAD: ProductoCatalogo[] = [
     slug: "navidad-para-aprender",
     tipo: "kit",
     titulo: "Navidad para aprender",
-    subtitulo: "Sub-kit de Navidad · 4 recursos artísticos, musicales y manuales.",
+    subtitulo: "Dibujos para colorear, villancicos, arte sacro y manualidades.",
     descripcion:
       "Cultivar lo bueno, lo bello y lo verdadero durante diciembre a través de dibujos para colorear, memorización de villancicos, arte sacro y manualidades.",
     etapa: "cultura-hogar",
@@ -449,7 +459,7 @@ const KITS_NAVIDAD: ProductoCatalogo[] = [
     slug: "preparacion-espiritual-navidad",
     tipo: "kit",
     titulo: "Preparación espiritual para Navidad",
-    subtitulo: "Sub-kit de Navidad · 4 recursos de oración, Corona y villancicos.",
+    subtitulo: "Oración, Corona de Adviento, calendario diario y villancicos.",
     descripcion:
       "Enfocado en el alma de la espera navideña: calendario de propósitos, rito de la Corona de Adviento, lecturas cotidianas y cantos para rezar en familia.",
     etapa: "cultura-hogar",
@@ -530,7 +540,7 @@ const KITS_NAVIDAD: ProductoCatalogo[] = [
     },
     obraId: "anunciacion-fra-angelico",
     paraQuien:
-      "Para familias que quieren vivir íntegramente el Adviento y la Navidad católica en casa con todo el material resuelto y un 20% de ahorro frente a los recursos sueltos.",
+      "Para familias que quieren vivir íntegramente el Adviento y la Navidad católica en casa con todo el material resuelto.",
     indice: [
       "Bloque Adviento: calendario, corona y actividades diarias",
       "Bloque Pesebre y manualidades: Kit 3D Pesebre Familiar, ángeles y manualidades",
@@ -538,11 +548,13 @@ const KITS_NAVIDAD: ProductoCatalogo[] = [
       "Bloque Hogar y obsequios: decoración, centros de mesa, láminas, colgantes, guirnaldas, postales y stickers",
     ],
     destacadoHome: "temporada",
+    masComprado: true,
+    masBuscado: true,
   },
 ];
 
 // =========================================================================
-// 4. COLECCIONES DE KITS (-10% sobre suma de los kits incluidos)
+// 4. COLECCIONES DE KITS
 // =========================================================================
 const COLECCIONES_PRODUCTO: ProductoCatalogo[] = [
   {
@@ -550,9 +562,9 @@ const COLECCIONES_PRODUCTO: ProductoCatalogo[] = [
     tipo: "coleccion",
     titulo: "Colección Camino Integral de la Familia Cristiana",
     subtitulo:
-      "4 kits completos (20 recursos) desde el cambio de mentalidad hasta la vida espiritual.",
+      "4 kits completos (20 materiales) para educar en la verdad, las virtudes y la fe.",
     descripcion:
-      "La biblioteca formativa completa para padres: reúne los kits de Cambio de mentalidad, Fundamentos de educación clásica, Formación de la familia y Fe católica y vida espiritual, con 10% de descuento adicional sobre los kits.",
+      "La biblioteca formativa completa para padres: reúne los kits de Cambio de mentalidad, Educación clásica, Formación de la familia y Fe católica y vida espiritual.",
     etapa: "fe-espiritualidad",
     categoria: "familia-y-crianza",
     categoriasSecundarias: [
@@ -585,6 +597,7 @@ const COLECCIONES_PRODUCTO: ProductoCatalogo[] = [
       "Kit Fe Católica y Vida Espiritual en el Hogar (6 recursos)",
     ],
     destacadoHome: "novedad",
+    masComprado: true,
   },
   {
     slug: "coleccion-navidad-con-jesus",
@@ -616,6 +629,7 @@ const COLECCIONES_PRODUCTO: ProductoCatalogo[] = [
       "Kit Fe Católica y Vida Espiritual en el Hogar (6 recursos)",
     ],
     destacadoHome: "temporada",
+    masComprado: true,
   },
 ];
 

@@ -1,3 +1,4 @@
+import { ARTICULOS_BLOG } from "@/data/blog";
 import {
   ETIQUETA_TIPO_PRODUCTO,
   PRODUCTOS_CATALOGO,
@@ -6,6 +7,7 @@ import {
   urlProducto,
 } from "@/data/catalogo";
 import { COLECCIONES_TEMATICAS } from "@/data/colecciones";
+import { LIBROS_RECOMENDADOS } from "@/data/libros";
 import { ORGANIZACION } from "@/data/organizacion";
 import { CATEGORIAS } from "@/data/taxonomia";
 import { absoluteUrl } from "@/lib/site";
@@ -16,12 +18,12 @@ export function buildLlmsTxt(): string {
     "",
     `> ${ORGANIZACION.descripcion}`,
     "",
-    "## Categorías de Biblioteca",
+    "## Contenidos por Categoría",
     "",
   ];
 
   for (const cat of CATEGORIAS) {
-    const url = absoluteUrl(`/biblioteca/${cat.slug}`);
+    const url = absoluteUrl(`/contenidos/${cat.slug}`);
     lines.push(`- [${cat.nombre}](${url}): ${cat.bajada}`);
   }
 
@@ -33,7 +35,7 @@ export function buildLlmsTxt(): string {
     );
   }
 
-  lines.push("", "## Catálogo de Productos", "");
+  lines.push("", "## Tienda y Catálogo", "");
 
   for (const producto of PRODUCTOS_CATALOGO) {
     const url = absoluteUrl(urlProducto(producto));
@@ -48,16 +50,32 @@ export function buildLlmsTxt(): string {
     );
   }
 
+  lines.push("", "## Libros recomendados", "");
+
+  for (const libro of LIBROS_RECOMENDADOS) {
+    lines.push(`- ${libro.titulo} (${libro.autor}) — ${libro.paraQue}`);
+  }
+
+  lines.push("", "## Blog", "");
+
+  for (const art of ARTICULOS_BLOG) {
+    lines.push(
+      `- [${art.titulo}](${absoluteUrl(`/blog/${art.slug}`)}): ${art.resumen}`
+    );
+  }
+
   lines.push(
     "",
     "## Páginas",
     "",
-    `- [Biblioteca](${absoluteUrl("/biblioteca")})`,
+    `- [Contenidos](${absoluteUrl("/contenidos")})`,
+    `- [Tienda](${absoluteUrl("/tienda")})`,
     `- [Colecciones](${absoluteUrl("/colecciones")})`,
+    `- [Libros](${absoluteUrl("/libros")})`,
     `- [Academia](${absoluteUrl("/academia")})`,
     `- [Ordo Die](${absoluteUrl("/ordo-die")})`,
-    `- [Familia y acompañamiento](${absoluteUrl("/acompanamiento")})`,
-    `- [Tienda](${absoluteUrl("/tienda")})`,
+    `- [Acompañamiento](${absoluteUrl("/acompanamiento")})`,
+    `- [Blog](${absoluteUrl("/blog")})`,
     `- [Material gratuito](${absoluteUrl("/material-gratuito")})`,
     `- [Nosotros](${absoluteUrl("/nosotros")})`,
     `- [Contacto](${absoluteUrl("/contacto")})`,

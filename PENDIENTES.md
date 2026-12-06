@@ -21,59 +21,59 @@ Total: 38
 
 ## /catalogo/${slug}
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:63`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:65`
 
 ## /catalogo/adviento-en-familia
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:289`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:296`
 
 ## /catalogo/coleccion-camino-integral-familia
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:574`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:586`
 
 ## /catalogo/coleccion-formacion-de-la-familia
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:201`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:206`
 
 ## /catalogo/coleccion-navidad-con-jesus
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:607`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:620`
 
 ## /catalogo/decoracion-navidena-hogar
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:362`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:372`
 
 ## /catalogo/kit-cambio-de-mentalidad
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:122`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:124`
 
 ## /catalogo/kit-completo-navidad
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:522`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:532`
 
 ## /catalogo/kit-fe-y-vida-espiritual
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:246`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:252`
 
 ## /catalogo/kit-fundamentos-educacion-clasica
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:160`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:163`
 
 ## /catalogo/navidad-para-aprender
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:434`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:444`
 
 ## /catalogo/navidad-para-regalar
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:397`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:407`
 
 ## /catalogo/pesebres-para-armar
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:322`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:330`
 
 ## /catalogo/preparacion-espiritual-navidad
 
-- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:469`
+- [ ] link y QR de pago de Mercado Pago — `src/data/catalogo.ts:479`
 
 ## /colecciones/coleccion-de-cuaresma
 

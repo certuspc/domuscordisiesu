@@ -6,7 +6,7 @@ import { OBRAS } from "@/data/obras";
 export function GaleriaObras() {
   return (
     <section
-      className="border-y border-border bg-parchment py-16 md:py-20"
+      className="overflow-hidden border-y border-border bg-parchment py-16 md:py-20"
       aria-labelledby="galeria-titulo"
     >
       <div className="text-center">

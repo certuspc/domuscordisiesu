@@ -18,11 +18,11 @@ export type CursoAcademia = {
 export const ACADEMIA_INFO = {
   titulo: "Academia Domus Cordis Iesu",
   subtitulo:
-    "Formación profunda y estructurada para padres y educadores: comprender la educación clásica, transformar la mentalidad y edificar una cultura católica en el hogar.",
+    "Cursos, talleres y programas por etapas para padres y educadores que buscan comprender a fondo la educación clásica y la formación católica.",
   notaPlataforma:
-    "La Academia funcionará en un subdominio dedicado sobre campus virtual (LMS Roost), con cursos grabados, módulos, materiales complementarios y futuros encuentros en vivo. Ya podés consultar e inscribirte en lista de interés.",
+    "Cursos organizados por módulos y clases grabadas, con materiales complementarios y encuentros formativos.",
   notaEnfoque:
-    "No ofrecemos un currículo escolar para niños, sino formación seria para preparar a padres y docentes en el qué, el porqué y el cómo de la educación clásica y católica.",
+    "Formación pensada para preparar a padres y educadores en el sentido, los métodos y la práctica diaria en el hogar.",
 } as const;
 
 export const CURSOS_ACADEMIA: CursoAcademia[] = [

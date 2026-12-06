@@ -70,9 +70,9 @@ export default function OrdoDiePage() {
       />
 
       {/* Hero */}
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-16 items-center">
-          <div>
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div className="min-w-0">
             <Breadcrumbs
               items={[
                 { nombre: "Inicio", href: "/" },
@@ -173,16 +173,16 @@ export default function OrdoDiePage() {
             {categorias.map((c) => (
               <Link
                 key={c.slug}
-                href={`/biblioteca/${c.slug}`}
+                href={`/contenidos/${c.slug}`}
                 className="border border-border bg-parchment px-5 py-3 eyebrow text-primary hover:border-primary transition-colors"
               >
                 {c.nombre}
               </Link>
             ))}
           </div>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {productos.map((p) => (
-              <ProductoCard key={p.slug} producto={p} />
+              <ProductoCard key={p.slug} producto={p} mostrarComprar />
             ))}
           </div>
         </div>

@@ -92,9 +92,7 @@ export const CATEGORIAS: Categoria[] = [
     bajada:
       "Educar la inteligencia para buscar la verdad y formar el carácter para amar el bien.",
     descripcion:
-      "Formación para padres y educadores sobre qué es la educación clásica, su fundamento filosófico realista y cómo recuperar los métodos de la tradición frente a la pedagogía moderna.",
-    notaEnfoque:
-      "Enfoque formativo y no-curricular: explicamos el Trivium, el Quadrivium y las disciplinas clásicas para despertar mentalidad y preparar a padres y docentes, no como programa escolar para alumnos.",
+      "Guías y recursos para padres y educadores sobre qué es la educación clásica, el Trivium, el Quadrivium y la formación integral de la persona.",
     obraId: "escuela-de-atenas",
     etapaHabitual: "educacion-clasica",
     subcategorias: [

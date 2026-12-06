@@ -11,16 +11,25 @@ import {
   urlProducto,
   type ProductoCatalogo,
 } from "@/data/catalogo";
-import { getEtapa } from "@/data/taxonomia";
+import { getCategoria } from "@/data/taxonomia";
 
-export function ProductoCard({ producto }: { producto: ProductoCatalogo }) {
+export function ProductoCard({
+  producto,
+  mostrarComprar = false,
+}: {
+  producto: ProductoCatalogo;
+  mostrarComprar?: boolean;
+}) {
   const obraId = getObraIdProducto(producto);
   const precio = getPrecioProducto(producto);
   const precioSinDto = getPrecioSinDescuento(producto);
-  const etapa = getEtapa(producto.etapa);
+  const categoria = getCategoria(producto.categoria);
 
   return (
-    <Link href={urlProducto(producto)} className="group block">
+    <Link
+      href={urlProducto(producto)}
+      className="group flex h-full min-w-0 flex-col border border-border bg-background p-4 sm:p-5 transition-colors hover:border-primary"
+    >
       {producto.portada ? (
         <figure className="marco-obra">
           <div className="overflow-hidden">
@@ -44,7 +53,8 @@ export function ProductoCard({ producto }: { producto: ProductoCatalogo }) {
       )}
 
       <p className="mt-4 eyebrow text-gold-text">
-        {ETIQUETA_TIPO_PRODUCTO[producto.tipo]} · Etapa {etapa.orden}
+        {ETIQUETA_TIPO_PRODUCTO[producto.tipo]}
+        {categoria ? ` · ${categoria.nombre}` : ""}
       </p>
       <h3 className="mt-2 font-display text-2xl font-semibold leading-snug text-primary group-hover:underline underline-offset-4">
         <PendienteTexto>{producto.titulo}</PendienteTexto>
@@ -70,9 +80,17 @@ export function ProductoCard({ producto }: { producto: ProductoCatalogo }) {
           )}
       </div>
 
-      <p className="mt-2 text-base text-muted-foreground">
+      <p className="mt-2 text-sm sm:text-base text-muted-foreground flex-1">
         <PendienteTexto>{producto.subtitulo}</PendienteTexto>
       </p>
+
+      {mostrarComprar && (
+        <div className="mt-4 pt-3 border-t border-border">
+          <span className="inline-block w-full bg-primary px-4 py-2.5 text-center eyebrow text-primary-foreground transition-opacity group-hover:opacity-90">
+            {producto.gratuito ? "Descargar" : "Comprar"}
+          </span>
+        </div>
+      )}
     </Link>
   );
 }

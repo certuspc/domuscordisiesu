@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ObraFigura } from "@/components/obra-figura";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BlurFade } from "@/components/ui/blur-fade";
 import { COLECCIONES_TEMATICAS } from "@/data/colecciones";
 import { WEBSITE_ID } from "@/data/organizacion";
 import {
@@ -13,9 +12,9 @@ import {
 } from "@/lib/schema-builder";
 import { absoluteUrl, openGraphMetadata } from "@/lib/site";
 
-const TITLE = "Colecciones y temporadas";
+const TITLE = "Colecciones";
 const DESC =
-  "Colecciones temáticas y de tiempo litúrgico que reúnen recursos descargables, kits, formación y guías sin duplicar materiales.";
+  "Colecciones temáticas y de tiempo litúrgico para vivir la fe y la educación en familia durante todo el año.";
 const PATH = "/colecciones";
 const URL_PAGINA = absoluteUrl(PATH);
 
@@ -50,7 +49,7 @@ export default function ColeccionesPage() {
             createBreadcrumb(
               [
                 { name: "Inicio", url: absoluteUrl("/") },
-                { name: TITLE, url: URL_PAGINA },
+                { name: "Colecciones", url: URL_PAGINA },
               ],
               `${URL_PAGINA}#breadcrumb`
             ),
@@ -67,25 +66,22 @@ export default function ColeccionesPage() {
         }}
       />
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-16 items-center">
-          <div>
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div className="min-w-0">
             <Breadcrumbs
               items={[
                 { nombre: "Inicio", href: "/" },
                 { nombre: "Colecciones", href: PATH },
               ]}
             />
-            <p className="mt-8 eyebrow text-gold-text">
-              Ecosistema temático y litúrgico
-            </p>
+            <p className="mt-8 eyebrow text-gold-text">Temporadas y temáticas</p>
             <h1 className="mt-4 font-display text-4xl md:text-5xl font-semibold leading-[1.15] text-primary">
               Colecciones y temporadas
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              Agrupamos materiales descargables, kits, formación y propuestas de
-              vida familiar alrededor de los tiempos litúrgicos y momentos
-              clave del año del hogar.
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              Propuestas agrupadas para acompañar las fiestas litúrgicas y las
+              etapas de la vida familiar.
             </p>
           </div>
           <ObraFigura
@@ -96,44 +92,33 @@ export default function ColeccionesPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-parchment py-20 md:py-28">
-        <div className="mx-auto max-w-6xl px-6 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-          {COLECCIONES_TEMATICAS.map((coleccion, i) => (
-            <BlurFade
+      <section className="border-t border-border bg-parchment py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {COLECCIONES_TEMATICAS.map((coleccion) => (
+            <Link
               key={coleccion.slug}
-              inView
-              direction="up"
-              offset={12}
-              duration={0.6}
-              blur="4px"
-              delay={0.05 * Math.min(i, 6)}
+              href={`/colecciones/${coleccion.slug}`}
+              className="group flex h-full flex-col border border-border bg-background p-5 sm:p-6 hover:border-primary transition-colors"
             >
-              <Link
-                href={`/colecciones/${coleccion.slug}`}
-                className="group flex h-full flex-col border border-border bg-background p-6"
-              >
-                <ObraFigura
-                  id={coleccion.obraId}
-                  aspecto="4/3"
-                  mostrarCredito={false}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                />
-                <p className="mt-5 eyebrow text-gold-text">
-                  {coleccion.temporada}
-                </p>
-                <h2 className="mt-2 font-display text-3xl font-semibold text-primary group-hover:underline underline-offset-4">
-                  {coleccion.titulo}
-                </h2>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground flex-1">
-                  {coleccion.bajada}
-                </p>
-                <p className="mt-5 eyebrow text-primary">
-                  {coleccion.disponible
-                    ? `Ver colección (${coleccion.productoSlugs.length} propuestas)`
-                    : "Ver adelanto · Próximamente"}
-                </p>
-              </Link>
-            </BlurFade>
+              <ObraFigura
+                id={coleccion.obraId}
+                aspecto="4/3"
+                mostrarCredito={false}
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              />
+              <p className="mt-4 eyebrow text-gold-text">
+                {coleccion.temporada}
+              </p>
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-primary group-hover:underline underline-offset-4">
+                {coleccion.titulo}
+              </h2>
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground flex-1">
+                {coleccion.bajada}
+              </p>
+              <p className="mt-4 eyebrow text-primary">
+                {coleccion.disponible ? "Ver colección →" : "Próximamente →"}
+              </p>
+            </Link>
           ))}
         </div>
       </section>

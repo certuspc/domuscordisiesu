@@ -22,7 +22,7 @@ export const COLECCIONES_TEMATICAS: ColeccionTematica[] = [
     titulo: "Navidad en familia",
     temporada: "Temporada destacada · Adviento y Navidad",
     bajada:
-      "Kit completo, sub-kits temáticos y piezas sueltas para vivir el Nacimiento de Cristo sin duplicar materiales.",
+      "Kit completo, colecciones temáticas y materiales para vivir el Nacimiento de Cristo en familia.",
     descripcion:
       "Agrupa el Kit completo de Navidad, sus seis líneas temáticas (Adviento en familia, Pesebres para armar, Decoración navideña, Navidad para regalar, Navidad para aprender y Preparación espiritual) y todas las piezas individuales.",
     etapa: "cultura-hogar",
@@ -73,7 +73,7 @@ export const COLECCIONES_TEMATICAS: ColeccionTematica[] = [
     bajada:
       "Del cambio de mentalidad frente a la educación moderna al Trivium, el Quadrivium y las primeras letras.",
     descripcion:
-      "Reúne las guías de mentalidad, filosofía tomista, Trivium, Quadrivium, alfabetización y literatura junto con los cursos introductorios de la Academia y el plan familiar 1 a 1.",
+      "Reúne las guías sobre educación clásica, Trivium, Quadrivium, alfabetización y literatura junto con los cursos de la Academia y el acompañamiento remoto a medida.",
     etapa: "educacion-clasica",
     obraId: "escuela-de-atenas",
     productoSlugs: [
